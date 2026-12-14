@@ -1,0 +1,2 @@
+-keep class com.example.data.model.** { *; }
+-keepclassmembers class com.example.data.model.** { *; }

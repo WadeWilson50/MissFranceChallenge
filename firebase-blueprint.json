@@ -1,0 +1,110 @@
+{
+  "entities": {
+    "EveningState": {
+      "title": "EveningState",
+      "description": "Personal saved Miss France evening jury state for an authenticated user. Clients must send FieldValue.serverTimestamp() for createdAt and updatedAt.",
+      "type": "object",
+      "properties": {
+        "editionTitle": { "type": "string", "description": "Title of the pageant edition (e.g. Miss France 2027)" },
+        "round": { "type": "string", "enum": ["tour1", "tour2", "tour3", "podium"], "description": "Active competition round" },
+        "voters": { "type": "array", "description": "List of family jury member names" },
+        "activeVoter": { "type": "string", "description": "Currently selected juror name on device" },
+        "candidates": { "type": "array", "description": "List of candidate maps (id, region, name, age, height, photo)" },
+        "voterProfiles": { "type": "object", "description": "Map of voter name to bio and avatar URL" },
+        "scores": { "type": "object", "description": "Scores per round, voter, and candidate ID" },
+        "qualifiers": { "type": "object", "description": "Predicted qualified candidate IDs per round and voter" },
+        "validated": { "type": "object", "description": "Lock status per round and voter" },
+        "officialTvResults": { "type": "object", "description": "Official TF1 announced candidate IDs per round" },
+        "top15Ids": { "type": "array", "description": "Top 12 semifinalist candidate IDs" },
+        "top5Ids": { "type": "array", "description": "Top 5 finalist candidate IDs" },
+        "podium": { "type": "object", "description": "Final podium slots (missFrance, dauphine1..dauphine4)" },
+        "reactions": { "type": "object", "description": "Live reactions per candidate ID" },
+        "lastReaction": { "type": "object", "description": "Latest live reaction event" },
+        "lastAnnouncement": { "type": "object", "description": "Latest official TF1 announcement event" },
+        "lastValidationEvent": { "type": "object", "description": "Latest juror lock event" },
+        "soundEnabled": { "type": "boolean", "description": "Whether TV sound effects are active" },
+        "darkMode": { "type": "boolean", "description": "Whether Night Velvet dark theme is active" },
+        "lastSender": { "type": "string", "description": "Client sender ID" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server creation timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server update timestamp" }
+      },
+      "required": [
+        "editionTitle",
+        "round",
+        "voters",
+        "activeVoter",
+        "candidates",
+        "scores",
+        "qualifiers",
+        "validated",
+        "officialTvResults",
+        "top15Ids",
+        "top5Ids",
+        "podium",
+        "reactions",
+        "soundEnabled",
+        "darkMode",
+        "lastSender",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SalonRoom": {
+      "title": "SalonRoom",
+      "description": "Shared live family salon room synced across devices. Clients must send FieldValue.serverTimestamp() for createdAt and updatedAt.",
+      "type": "object",
+      "properties": {
+        "hostId": { "type": "string", "description": "UID of the salon creator" },
+        "memberUids": { "type": "array", "description": "UIDs of authenticated members in this salon" },
+        "editionTitle": { "type": "string", "description": "Title of the pageant edition" },
+        "round": { "type": "string", "enum": ["tour1", "tour2", "tour3", "podium"], "description": "Active competition round" },
+        "voters": { "type": "array", "description": "List of family jury member names" },
+        "candidates": { "type": "array", "description": "List of candidate maps" },
+        "voterProfiles": { "type": "object", "description": "Map of voter name to bio and avatar URL" },
+        "scores": { "type": "object", "description": "Scores per round, voter, and candidate ID" },
+        "qualifiers": { "type": "object", "description": "Predicted qualified candidate IDs per round and voter" },
+        "validated": { "type": "object", "description": "Lock status per round and voter" },
+        "officialTvResults": { "type": "object", "description": "Official TF1 announced candidate IDs per round" },
+        "top15Ids": { "type": "array", "description": "Top 12 semifinalist candidate IDs" },
+        "top5Ids": { "type": "array", "description": "Top 5 finalist candidate IDs" },
+        "podium": { "type": "object", "description": "Final podium slots" },
+        "reactions": { "type": "object", "description": "Live reactions per candidate ID" },
+        "lastReaction": { "type": "object", "description": "Latest live reaction event" },
+        "lastAnnouncement": { "type": "object", "description": "Latest official TF1 announcement event" },
+        "lastValidationEvent": { "type": "object", "description": "Latest juror lock event" },
+        "lastSender": { "type": "string", "description": "Client sender ID" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server creation timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server update timestamp" }
+      },
+      "required": [
+        "hostId",
+        "memberUids",
+        "editionTitle",
+        "round",
+        "voters",
+        "candidates",
+        "scores",
+        "qualifiers",
+        "validated",
+        "officialTvResults",
+        "top15Ids",
+        "top5Ids",
+        "podium",
+        "reactions",
+        "lastSender",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/evenings/{eveningId}": {
+      "schema": { "$ref": "#/entities/EveningState" },
+      "description": "Private persisted evening state for a single authenticated user."
+    },
+    "/salons/{roomCode}": {
+      "schema": { "$ref": "#/entities/SalonRoom" },
+      "description": "Shared multi-device family jury salon keyed by a short room code."
+    }
+  }
+}

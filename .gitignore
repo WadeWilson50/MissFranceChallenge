@@ -1,0 +1,7 @@
+.gradle/
+build/
+app/build/
+*-debug.log
+firestore-debug.log
+firebase-debug.log
+.DS_Store

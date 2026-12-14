@@ -1,0 +1,160 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidRoomCode(code) {
+      return code is string && code.size() >= 3 && code.size() <= 12 && code.matches('^[A-Z0-9]+$');
+    }
+
+    function isValidSharedEveningPayload(data) {
+      return data.editionTitle is string && data.editionTitle.size() >= 1 && data.editionTitle.size() <= 80 &&
+             data.round in ['tour1', 'tour2', 'tour3', 'podium'] &&
+             data.voters is list && data.voters.size() >= 1 && data.voters.size() <= 30 &&
+             data.voters[0] is string &&
+             (!('adminVoter' in data) || (data.adminVoter is string && data.adminVoter.size() >= 1 && data.adminVoter.size() <= 40)) &&
+             data.candidates is list && data.candidates.size() >= 1 && data.candidates.size() <= 45 &&
+             data.candidates[0] is map &&
+             (!('voterProfiles' in data) || data.voterProfiles is map) &&
+             data.scores is map &&
+             data.qualifiers is map &&
+             data.validated is map &&
+             data.officialTvResults is map &&
+             data.top15Ids is list && data.top15Ids.size() <= 30 &&
+             data.top5Ids is list && data.top5Ids.size() <= 10 &&
+             data.podium is map &&
+             data.reactions is map &&
+             (!('lastReaction' in data) || data.lastReaction is map) &&
+             (!('lastAnnouncement' in data) || data.lastAnnouncement is map) &&
+             (!('lastValidationEvent' in data) || data.lastValidationEvent is map) &&
+             data.lastSender is string && data.lastSender.size() >= 1 && data.lastSender.size() <= 128;
+    }
+
+    function isValidEveningState(data) {
+      return isValidSharedEveningPayload(data) &&
+             data.activeVoter is string && data.activeVoter.size() >= 1 && data.activeVoter.size() <= 40 &&
+             data.soundEnabled is bool &&
+             data.darkMode is bool;
+    }
+
+    function isValidSalonRoom(data) {
+      return isValidSharedEveningPayload(data) &&
+             data.hostId is string && data.hostId.size() >= 1 && data.hostId.size() <= 128 &&
+             data.memberUids is list && data.memberUids.size() >= 1 && data.memberUids.size() <= 25 &&
+             data.memberUids[0] is string;
+    }
+
+    match /users/{userId}/evenings/{eveningId} {
+      allow get: if isSignedIn() && request.auth.uid == userId && isValidId(eveningId);
+      allow list: if isSignedIn() && request.auth.uid == userId;
+
+      allow create: if isSignedIn() &&
+                       request.auth.uid == userId &&
+                       isValidId(eveningId) &&
+                       incoming().keys().hasAll([
+                         'editionTitle', 'round', 'voters', 'activeVoter', 'candidates',
+                         'scores', 'qualifiers', 'validated', 'officialTvResults',
+                         'top15Ids', 'top5Ids', 'podium', 'reactions',
+                         'soundEnabled', 'darkMode', 'lastSender', 'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'editionTitle', 'round', 'voters', 'activeVoter', 'adminVoter', 'candidates', 'voterProfiles',
+                         'scores', 'qualifiers', 'validated', 'officialTvResults',
+                         'top15Ids', 'top5Ids', 'podium', 'reactions',
+                         'lastReaction', 'lastAnnouncement', 'lastValidationEvent',
+                         'soundEnabled', 'darkMode', 'lastSender', 'createdAt', 'updatedAt'
+                       ]) &&
+                       isValidEveningState(incoming()) &&
+                       incoming().createdAt is timestamp && incoming().createdAt <= request.time &&
+                       incoming().updatedAt is timestamp && incoming().updatedAt <= request.time;
+
+      allow update: if isSignedIn() &&
+                       request.auth.uid == userId &&
+                       isValidId(eveningId) &&
+                       isValidEveningState(incoming()) &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().updatedAt is timestamp && incoming().updatedAt <= request.time &&
+                       incoming().diff(existing()).affectedKeys().hasOnly([
+                         'editionTitle', 'round', 'voters', 'activeVoter', 'adminVoter', 'candidates', 'voterProfiles',
+                         'scores', 'qualifiers', 'validated', 'officialTvResults',
+                         'top15Ids', 'top5Ids', 'podium', 'reactions',
+                         'lastReaction', 'lastAnnouncement', 'lastValidationEvent',
+                         'soundEnabled', 'darkMode', 'lastSender', 'updatedAt'
+                       ]);
+
+      allow delete: if isSignedIn() && request.auth.uid == userId && isValidId(eveningId);
+    }
+
+    match /salons/{roomCode} {
+      allow get: if isSignedIn() && isValidRoomCode(roomCode);
+      allow list: if isSignedIn() && request.auth.uid in resource.data.memberUids;
+
+      allow create: if isSignedIn() &&
+                       isValidRoomCode(roomCode) &&
+                       incoming().hostId == request.auth.uid &&
+                       request.auth.uid in incoming().memberUids &&
+                       incoming().keys().hasAll([
+                         'hostId', 'memberUids', 'editionTitle', 'round', 'voters', 'candidates',
+                         'scores', 'qualifiers', 'validated', 'officialTvResults',
+                         'top15Ids', 'top5Ids', 'podium', 'reactions',
+                         'lastSender', 'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'hostId', 'memberUids', 'editionTitle', 'round', 'voters', 'adminVoter', 'candidates', 'voterProfiles',
+                         'scores', 'qualifiers', 'validated', 'officialTvResults',
+                         'top15Ids', 'top5Ids', 'podium', 'reactions',
+                         'lastReaction', 'lastAnnouncement', 'lastValidationEvent',
+                         'lastSender', 'createdAt', 'updatedAt'
+                       ]) &&
+                       isValidSalonRoom(incoming()) &&
+                       incoming().createdAt is timestamp && incoming().createdAt <= request.time &&
+                       incoming().updatedAt is timestamp && incoming().updatedAt <= request.time;
+
+      allow update: if isSignedIn() &&
+                       isValidRoomCode(roomCode) &&
+                       isValidSalonRoom(incoming()) &&
+                       incoming().hostId == existing().hostId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().updatedAt is timestamp && incoming().updatedAt <= request.time &&
+                       (
+                         (
+                           !(request.auth.uid in existing().memberUids) &&
+                           request.auth.uid in incoming().memberUids &&
+                           incoming().memberUids.hasAll(existing().memberUids) &&
+                           incoming().memberUids.size() == existing().memberUids.size() + 1 &&
+                           incoming().diff(existing()).affectedKeys().hasOnly(['memberUids', 'updatedAt'])
+                         ) ||
+                         (
+                           request.auth.uid in existing().memberUids &&
+                           incoming().diff(existing()).affectedKeys().hasOnly([
+                             'editionTitle', 'round', 'voters', 'adminVoter', 'candidates', 'voterProfiles',
+                             'scores', 'qualifiers', 'validated', 'officialTvResults',
+                             'top15Ids', 'top5Ids', 'podium', 'reactions',
+                             'lastReaction', 'lastAnnouncement', 'lastValidationEvent',
+                             'lastSender', 'memberUids', 'updatedAt'
+                           ])
+                         )
+                       );
+
+      allow delete: if isSignedIn() && isValidRoomCode(roomCode) && existing().hostId == request.auth.uid;
+    }
+  }
+}
