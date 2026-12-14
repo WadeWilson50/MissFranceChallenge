@@ -1,0 +1,3622 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Miss France — Soirée de Gala</title>
+  <!-- Configuration Application Mobile (PWA / Écran d'accueil iOS & Android) -->
+  <meta name="theme-color" content="#060914" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Miss France" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <link id="app-icon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23d4af37'/%3E%3Cstop offset='100%25' stop-color='%23f3e5ab'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='%23060914'/%3E%3Crect x='24' y='24' width='464' height='464' rx='96' fill='none' stroke='url(%23g)' stroke-width='14'/%3E%3Cpath d='M112 352h288l24-168-96 72-72-112-72 112-96-72 24 168zm16 32h256v28H128v-28z' fill='url(%23g)'/%3E%3C/svg%3E" />
+  <link id="apple-touch-icon" rel="apple-touch-icon" />
+  <link id="pwa-manifest" rel="manifest" />
+
+  <!-- Polices Éditoriales Gala -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            serif: ['"Playfair Display"', 'serif'],
+          },
+          colors: {
+            gala: {
+              bg: '#060914',
+              card: '#0D1326',
+              elevated: '#141C38',
+              gold: '#D4AF37',
+              champagne: '#F3E5AB',
+              bronze: '#9A7B2C'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <!-- Icônes vectorielles fines Lucide -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <!-- Générateur PDF (Souvenir & Partage WhatsApp / Mail) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <!-- SDK Firebase Realtime Database (avec bascule HTTPS REST automatique si besoin) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+
+  <style>
+    .scrollbar-none::-webkit-scrollbar { display: none; }
+    .scrollbar-none { -ms-overflow-style: none; scrollbar-width: none; }
+    body { -webkit-tap-highlight-color: transparent; }
+
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #F3E5AB 0%, #D4AF37 50%, #AA8220 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .gold-gradient-bg {
+      background: linear-gradient(135deg, #F3E5AB 0%, #D4AF37 55%, #B89028 100%);
+    }
+    .velvet-bg {
+      background-color: #060914;
+      background-image:
+        radial-gradient(circle at 15% 0%, rgba(212, 175, 55, 0.08), transparent 40%),
+        radial-gradient(circle at 85% 15%, rgba(30, 58, 138, 0.14), transparent 45%);
+    }
+    .light-velvet-bg {
+      background-color: #FAF8F5;
+      background-image:
+        radial-gradient(circle at 15% 0%, rgba(212, 175, 55, 0.10), transparent 40%);
+    }
+  </style>
+</head>
+<body class="velvet-bg text-slate-100 min-h-screen flex flex-col font-sans selection:bg-gala-gold selection:text-gala-bg transition-colors">
+
+  <!-- HEADER ÉPURÉ HAUTE COUTURE -->
+  <header id="main-header" class="sticky top-0 z-30 bg-[#060914]/90 backdrop-blur-xl border-b border-white/10 transition-colors">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+      <!-- Identité -->
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-2xl gold-gradient-bg flex items-center justify-center text-gala-bg shadow-lg shadow-amber-500/15 shrink-0">
+          <i data-lucide="crown" class="w-5 h-5 stroke-[2.2]"></i>
+        </div>
+        <div class="min-w-0">
+          <h1 id="header-edition-title" class="font-serif font-bold text-base sm:text-lg tracking-wide truncate text-white">Miss France 2027</h1>
+          <div class="flex items-center gap-2 mt-0.5">
+            <span id="header-round-label" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-gala-gold/15 border border-gala-gold/40 text-[10px] sm:text-[11px] font-extrabold tracking-wider uppercase text-gala-gold truncate">Tour 1 • 31 Candidates</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Actions essentielles uniquement (Salon + Profil Actif + Menu Réglages) -->
+      <div class="flex items-center gap-2 shrink-0">
+        <!-- Statut Salon Live -->
+        <button type="button" onclick="openModal('sync-modal')" id="sync-btn" title="Salon Cloud Multi-Appareils" class="px-3 py-2 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-semibold flex items-center gap-2 transition-all">
+          <span id="sync-dot" class="w-2 h-2 rounded-full bg-slate-500"></span>
+          <span id="sync-btn-label" class="text-slate-300">Salon</span>
+        </button>
+
+        <!-- Profil Actif (Ouvre l'écran de changement de profil) -->
+        <button type="button" onclick="openProfileScreen()" title="Changer ou modifier mon profil" class="pl-1.5 pr-3 py-1 rounded-full gold-gradient-bg text-gala-bg text-xs font-extrabold flex items-center gap-1.5 shadow-md">
+          <span id="header-active-avatar" class="w-6 h-6 rounded-full bg-gala-bg text-gala-gold flex items-center justify-center overflow-hidden shrink-0">
+            <i data-lucide="user" class="w-3.5 h-3.5 stroke-[2.5]"></i>
+          </span>
+          <span id="header-active-voter" class="max-w-[80px] truncate">CEDRIC</span>
+        </button>
+
+        <!-- Bouton Menu Régie / Options -->
+        <button type="button" onclick="openModal('control-drawer')" title="Régie & Paramètres" class="p-2.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-gala-champagne transition-all">
+          <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Barre rapide des membres de la famille -->
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2 border-t border-white/5 flex items-center gap-1.5 overflow-x-auto scrollbar-none">
+      <span class="text-[10px] font-bold uppercase tracking-widest text-slate-400 mr-1.5 shrink-0">Jury :</span>
+      <div id="voters-bar" class="flex items-center gap-1.5"></div>
+      <button type="button" onclick="openModal('voter-modal')" class="px-2.5 py-1 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-gala-champagne text-[11px] font-semibold shrink-0 flex items-center gap-1">
+        <i data-lucide="plus" class="w-3 h-3"></i> Invité
+      </button>
+    </div>
+  </header>
+
+  <!-- TIROIR RÉGIE & PARAMÈTRES -->
+  <div id="control-drawer" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+    <div class="bg-[#0D1326] border border-white/15 rounded-3xl max-w-md w-full p-6 space-y-5 shadow-2xl text-white">
+      <div class="flex items-center justify-between border-b border-white/10 pb-3">
+        <div class="flex items-center gap-2.5">
+          <i data-lucide="tv" class="w-5 h-5 text-gala-gold"></i>
+          <h3 class="font-serif font-bold text-lg">Régie de l'Émission</h3>
+        </div>
+        <button type="button" onclick="closeModal('control-drawer')" class="p-1.5 rounded-full hover:bg-white/10 text-slate-400 hover:text-white">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Action principale Admin : Résultats TV -->
+      <button type="button" onclick="closeModal('control-drawer'); openOfficialTvResultsModal();" class="w-full p-4 rounded-2xl gold-gradient-bg text-gala-bg font-extrabold text-sm flex items-center justify-between shadow-lg shadow-amber-500/10 hover:opacity-95 transition-all">
+        <div class="flex items-center gap-3 text-left">
+          <i data-lucide="award" class="w-6 h-6 stroke-[2.2]"></i>
+          <div>
+            <div>Résultats Officiels TV (Admin)</div>
+            <div class="text-[11px] font-semibold opacity-80">Valider les qualifiées annoncées sur TF1</div>
+          </div>
+        </div>
+        <i data-lucide="chevron-right" class="w-5 h-5"></i>
+      </button>
+
+      <!-- Sélecteur de Tour manuel -->
+      <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <i data-lucide="layers" class="w-4 h-4 text-gala-gold"></i>
+          <span class="text-xs font-semibold">Étape en cours</span>
+        </div>
+        <select id="round-select" onchange="setRound(this.value)" class="bg-[#060914] border border-white/15 text-xs font-bold rounded-xl px-3 py-2 text-gala-champagne focus:outline-none focus:border-gala-gold">
+          <option value="tour1">Tour 1 (31 Miss)</option>
+          <option value="tour2">Tour 2 (Top 12)</option>
+          <option value="tour3">Tour 3 (Top 5)</option>
+          <option value="podium">Podium Final</option>
+        </select>
+      </div>
+
+      <!-- Grille d'options -->
+      <div class="grid grid-cols-2 gap-2.5 text-xs">
+        <button type="button" onclick="closeModal('control-drawer'); openCandidatesManagerModal();" class="p-3.5 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 flex flex-col items-start gap-1.5 text-left transition-all">
+          <i data-lucide="calendar-cog" class="w-4 h-4 text-gala-gold"></i>
+          <span class="font-bold">Promotion & Année</span>
+          <span class="text-[10px] text-slate-400">Modifier les candidates</span>
+        </button>
+
+        <button type="button" onclick="toggleSound()" class="p-3.5 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 flex flex-col items-start gap-1.5 text-left transition-all">
+          <i id="sound-lucide-icon" data-lucide="volume-2" class="w-4 h-4 text-gala-gold"></i>
+          <span class="font-bold" id="sound-drawer-label">Sons TV : Activés</span>
+          <span class="text-[10px] text-slate-400">Buzzer & Jackpot</span>
+        </button>
+
+        <button type="button" onclick="toggleTheme()" class="p-3.5 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 flex flex-col items-start gap-1.5 text-left transition-all">
+          <i data-lucide="sun-moon" class="w-4 h-4 text-gala-gold"></i>
+          <span class="font-bold" id="theme-drawer-label">Mode Nuit Velours</span>
+          <span class="text-[10px] text-slate-400">Basculer Clair / Sombre</span>
+        </button>
+
+        <button type="button" onclick="closeModal('control-drawer'); openModal('reset-modal');" class="p-3.5 rounded-2xl bg-rose-950/30 hover:bg-rose-950/50 border border-rose-500/20 flex flex-col items-start gap-1.5 text-left text-rose-300 transition-all">
+          <i data-lucide="rotate-ccw" class="w-4 h-4 text-rose-400"></i>
+          <span class="font-bold">Remise à Zéro</span>
+          <span class="text-[10px] text-rose-400/70">Effacer les votes</span>
+        </button>
+      </div>
+
+      <!-- Bouton Répétition Générale / Simulation complète -->
+      <button type="button" onclick="closeModal('control-drawer'); runFullElectionSimulation();" class="w-full p-3 rounded-2xl bg-white/5 hover:bg-white/10 border border-dashed border-gala-gold/40 text-gala-champagne text-xs font-bold flex items-center justify-center gap-2 transition-all">
+        <i data-lucide="play-circle" class="w-4 h-4 text-gala-gold"></i>
+        <span>Lancer une simulation complète (Test)</span>
+      </button>
+
+      <!-- Sauvegarde & Restauration complète de la soirée (Notes + Pronostics + Résultats) -->
+      <div class="pt-2 border-t border-white/10 grid grid-cols-2 gap-2 text-xs">
+        <button type="button" onclick="exportFullEveningBackup()" class="p-3 rounded-2xl bg-emerald-950/40 hover:bg-emerald-950/60 border border-emerald-500/30 text-emerald-300 font-bold flex items-center justify-center gap-1.5 transition-all">
+          <i data-lucide="download" class="w-4 h-4"></i>
+          <span>Sauvegarder soirée</span>
+        </button>
+        <label for="import-full-evening-input" class="p-3 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/15 text-gala-champagne font-bold flex items-center justify-center gap-1.5 cursor-pointer transition-all">
+          <i data-lucide="upload" class="w-4 h-4 text-gala-gold"></i>
+          <span>Charger soirée</span>
+          <input id="import-full-evening-input" type="file" accept=".json,application/json" onchange="importFullEveningBackup(event)" class="hidden" />
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <!-- ÉCRAN DE LANCEMENT / SÉLECTION DE PROFIL -->
+  <div id="welcome-screen" class="fixed inset-0 z-50 bg-[#060914]/98 backdrop-blur-2xl flex items-center justify-center p-4 overflow-y-auto">
+    <div class="max-w-md w-full bg-[#0D1326] border border-gala-gold/30 rounded-3xl p-7 sm:p-9 shadow-2xl text-center space-y-6 my-auto relative overflow-hidden">
+      <div class="absolute -top-24 -right-24 w-48 h-48 rounded-full bg-gala-gold/10 blur-3xl pointer-events-none"></div>
+
+      <div class="space-y-2.5">
+        <div class="w-16 h-16 mx-auto rounded-2xl gold-gradient-bg flex items-center justify-center text-gala-bg shadow-xl shadow-amber-500/20">
+          <i data-lucide="crown" class="w-8 h-8 stroke-[2.2]"></i>
+        </div>
+        <h2 id="welcome-edition-title" class="font-serif text-2xl sm:text-3xl font-bold tracking-tight text-white">Miss France 2027</h2>
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-gala-gold">Qui prend place au jury ce soir ?</p>
+      </div>
+
+      <!-- Liste des profils existants -->
+      <div class="space-y-2.5 text-left">
+        <div class="flex items-center justify-between px-1">
+          <label class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Sélectionner votre profil :</label>
+          <span class="text-[10px] text-slate-500">Cliquez sur ✏️ pour photo & bio</span>
+        </div>
+        <div id="welcome-profiles-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+      </div>
+
+      <!-- Créer un nouveau profil -->
+      <div class="pt-4 border-t border-white/10 space-y-2.5 text-left">
+        <label class="text-[11px] font-bold uppercase tracking-wider text-slate-400 px-1">Ou nouveau juré :</label>
+        <div class="flex items-center gap-2.5">
+          <label for="welcome-new-photo" class="w-12 h-12 rounded-2xl bg-[#060914] border border-dashed border-gala-gold/50 hover:border-gala-gold flex items-center justify-center cursor-pointer overflow-hidden shrink-0 relative group" title="Ajouter une photo">
+            <img id="welcome-new-photo-preview" class="w-full h-full object-cover hidden" alt="Aperçu" />
+            <i id="welcome-new-photo-icon" data-lucide="camera" class="w-5 h-5 text-gala-gold"></i>
+            <input id="welcome-new-photo" type="file" accept="image/*" onchange="handleProfileImageUpload(event, 'new')" class="hidden" />
+          </label>
+          <div class="flex-1 space-y-1.5">
+            <input id="welcome-new-voter" type="text" placeholder="Votre prénom..." onkeydown="if(event.key==='Enter') createProfileFromWelcome()" class="w-full bg-[#060914] border border-white/15 rounded-xl px-3 py-2 text-xs text-white uppercase font-bold focus:outline-none focus:border-gala-gold" />
+            <input id="welcome-new-bio" type="text" maxlength="60" placeholder="Bio juré (ex: Fan de robes de soirée...)" onkeydown="if(event.key==='Enter') createProfileFromWelcome()" class="w-full bg-[#060914] border border-white/10 rounded-xl px-3 py-1.5 text-[11px] text-slate-300 focus:outline-none focus:border-gala-gold" />
+          </div>
+          <button type="button" onclick="createProfileFromWelcome()" class="px-4 py-3.5 rounded-xl gold-gradient-bg text-gala-bg text-xs font-extrabold shrink-0 shadow-lg">
+            Entrer
+          </button>
+        </div>
+      </div>
+
+      <!-- Numéro de version & bouton d'actualisation -->
+      <div class="pt-3 border-t border-white/5 flex flex-col items-center justify-center gap-2">
+        <span id="app-version-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-[10px] font-mono font-semibold text-slate-400">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+          <span>Version 2.7.0 • Top 12 Tour 1 & Blocage Strict des Quotas</span>
+        </span>
+        <button type="button" onclick="forceAppUpdate()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/5 hover:bg-gala-gold/15 border border-white/10 hover:border-gala-gold/40 text-[11px] font-semibold text-gala-champagne transition-all">
+          <i data-lucide="refresh-cw" class="w-3 h-3 text-gala-gold"></i>
+          <span>Actualiser l'application</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL ÉDITION PROFIL JURÉ (PHOTO + BIO) -->
+  <div id="edit-profile-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md">
+    <div class="bg-[#0D1326] border border-gala-gold/40 rounded-3xl max-w-sm w-full p-6 space-y-5 shadow-2xl text-white">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="font-serif font-bold text-lg text-gala-gold">Fiche du Juré</h3>
+          <p id="edit-profile-name" class="text-xs font-bold uppercase tracking-wider text-slate-300"></p>
+        </div>
+        <button type="button" onclick="closeModal('edit-profile-modal')" class="text-slate-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+
+      <div class="flex flex-col items-center gap-3">
+        <div id="edit-profile-avatar-box" class="w-24 h-24 rounded-full bg-[#060914] border-2 border-gala-gold/60 flex items-center justify-center overflow-hidden shadow-lg relative">
+          <img id="edit-profile-photo-preview" class="w-full h-full object-cover hidden" alt="Photo profil" />
+          <span id="edit-profile-initials" class="font-serif text-3xl font-bold text-gala-gold">?</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <label for="edit-profile-photo-input" class="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-bold cursor-pointer flex items-center gap-1.5">
+            <i data-lucide="camera" class="w-3.5 h-3.5 text-gala-gold"></i>
+            <span>Choisir une photo</span>
+            <input id="edit-profile-photo-input" type="file" accept="image/*" onchange="handleProfileImageUpload(event, 'edit')" class="hidden" />
+          </label>
+          <button type="button" id="edit-profile-remove-photo" onclick="removeEditingProfilePhoto()" class="hidden px-2.5 py-1.5 rounded-full bg-rose-950/50 text-rose-400 text-xs font-bold">
+            Retirer
+          </button>
+        </div>
+      </div>
+
+      <div class="space-y-1.5">
+        <label class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Description / Devise de juré :</label>
+        <input id="edit-profile-bio-input" type="text" maxlength="65" placeholder="Ex: Impitoyable sur l'éloquence !" class="w-full bg-[#060914] border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-gala-gold" />
+      </div>
+
+      <div class="flex justify-end gap-2 pt-2">
+        <button type="button" onclick="closeModal('edit-profile-modal')" class="px-4 py-2 rounded-xl bg-white/5 text-xs font-semibold">Annuler</button>
+        <button type="button" onclick="saveEditedProfile()" class="px-5 py-2 rounded-xl gold-gradient-bg text-gala-bg text-xs font-extrabold">Enregistrer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ALERTE VALIDATION GROUPE -->
+  <div id="group-alert-container" class="max-w-6xl w-full mx-auto px-4 sm:px-6 pt-3 hidden"></div>
+
+  <!-- BANNIÈRE RÉACTION EN DIRECT (COUP DE COEUR / CANON / BAD BUZZ) -->
+  <div id="live-reaction-banner" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-3 rounded-full bg-[#0D1326]/95 border border-gala-gold shadow-2xl shadow-amber-500/20 text-xs sm:text-sm font-bold text-white flex items-center gap-2.5 backdrop-blur-xl animate-bounce"></div>
+
+  <!-- POP-UP NOTIFICATION VALIDATION EN DIRECT (SALON) -->
+  <div id="qualification-popup" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div id="qual-popup-card" class="bg-[#0D1326] border-2 border-gala-gold rounded-3xl max-w-sm w-full p-6 text-center space-y-4 shadow-2xl shadow-amber-500/25 text-white relative overflow-hidden">
+      <div class="absolute -top-16 -right-16 w-36 h-36 rounded-full bg-gala-gold/15 blur-2xl pointer-events-none"></div>
+      <div id="qual-popup-avatar" class="w-16 h-16 mx-auto rounded-full gold-gradient-bg text-gala-bg flex items-center justify-center shadow-lg">
+        <i data-lucide="check-circle-2" class="w-8 h-8 stroke-[2.5]"></i>
+      </div>
+      <div class="space-y-1.5">
+        <div id="qual-popup-badge" class="text-[11px] font-extrabold uppercase tracking-[0.2em] text-gala-gold">Pronostic Verrouillé</div>
+        <h3 id="qual-popup-title" class="font-serif text-2xl font-bold text-white">CEDRIC a validé !</h3>
+        <p id="qual-popup-desc" class="text-xs sm:text-sm text-slate-300 leading-relaxed"></p>
+        <div id="qual-popup-progress" class="pt-1 text-[11px] font-bold text-gala-champagne"></div>
+      </div>
+      <button type="button" onclick="closeModal('qualification-popup')" class="w-full py-2.5 rounded-2xl gold-gradient-bg text-gala-bg text-xs font-extrabold shadow">
+        Super !
+      </button>
+    </div>
+  </div>
+
+  <!-- CONTENU PRINCIPAL -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-4 sm:py-6 pb-24 md:pb-8 flex flex-col">
+    <!-- Indicateur Visuel du Tour en Cours (Visible Mobile & Desktop) -->
+    <div id="round-stepper-bar" class="mb-4"></div>
+
+    <!-- Barre d'action rapide Administrateur (Visible Mobile & Desktop) -->
+    <div id="admin-quick-action-bar" class="mb-4"></div>
+
+    <!-- Onglets Desktop -->
+    <div class="hidden md:flex items-center justify-between gap-3 mb-5">
+      <div id="desktop-tabs" class="flex items-center gap-1.5 bg-[#0D1326] p-1.5 rounded-full border border-white/10"></div>
+      <button type="button" onclick="openOfficialTvResultsModal()" class="px-4 py-2 rounded-full bg-white/5 hover:bg-white/10 border border-gala-gold/40 text-gala-champagne text-xs font-bold flex items-center gap-2 transition-all">
+        <i data-lucide="tv" class="w-3.5 h-3.5 text-gala-gold"></i>
+        <span>Résultats TV</span>
+      </button>
+    </div>
+
+    <!-- Zone dynamique -->
+    <div id="app-content" class="flex-1 flex flex-col"></div>
+  </main>
+
+  <!-- NAVIGATION MOBILE BASSE -->
+  <nav id="mobile-nav" class="fixed bottom-0 left-0 right-0 z-40 bg-[#060914]/95 backdrop-blur-xl border-t border-white/10 px-2 py-2 md:hidden">
+    <div id="mobile-tabs" class="flex items-center justify-around max-w-md mx-auto gap-1"></div>
+  </nav>
+
+  <!-- TOAST -->
+  <div id="toast" class="fixed bottom-20 md:bottom-6 right-4 z-50 hidden px-4 py-3 rounded-2xl shadow-2xl border border-gala-gold/40 bg-[#0D1326] text-gala-champagne text-xs sm:text-sm font-semibold max-w-xs"></div>
+
+  <!-- MODAL AJOUTER VOTANT -->
+  <div id="voter-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="bg-[#0D1326] border border-white/15 rounded-3xl max-w-sm w-full p-6 space-y-4 shadow-2xl text-white">
+      <div class="flex items-center justify-between">
+        <h3 class="font-serif font-bold text-lg">Ajouter un membre du jury</h3>
+        <button type="button" onclick="closeModal('voter-modal')" class="text-slate-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <input id="new-voter-input" type="text" placeholder="Prénom (ex: MAMIE, LUCAS...)" onkeydown="if(event.key==='Enter') confirmAddVoter()" class="w-full bg-[#060914] border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white uppercase font-bold focus:outline-none focus:border-gala-gold" />
+      <div class="flex justify-end gap-2">
+        <button type="button" onclick="closeModal('voter-modal')" class="px-4 py-2 rounded-xl bg-white/5 text-xs font-semibold">Annuler</button>
+        <button type="button" onclick="confirmAddVoter()" class="px-5 py-2 rounded-xl gold-gradient-bg text-gala-bg text-xs font-extrabold">Ajouter</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL RECAP QUALIFIEES -->
+  <div id="recap-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+    <div class="bg-[#0D1326] border border-white/15 rounded-3xl max-w-lg w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden text-white">
+      <div class="p-5 border-b border-white/10 flex items-center justify-between">
+        <div>
+          <h3 id="recap-title" class="font-serif font-bold text-lg">Mes Pronostics de Qualification</h3>
+          <p id="recap-subtitle" class="text-xs text-slate-400"></p>
+        </div>
+        <button type="button" onclick="closeModal('recap-modal')" class="text-slate-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div id="recap-body" class="p-5 overflow-y-auto space-y-2 text-xs"></div>
+      <div class="p-4 bg-[#060914] border-t border-white/10 flex justify-end gap-2">
+        <button type="button" onclick="closeModal('recap-modal')" class="px-4 py-2 rounded-xl bg-white/5 text-xs font-semibold">Modifier</button>
+        <button type="button" onclick="confirmQualificationValidation()" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold">Confirmer mon choix</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL REMISE A ZERO -->
+  <div id="reset-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+    <div class="bg-[#0D1326] border border-white/15 rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl text-white">
+      <div class="flex items-center justify-between">
+        <h3 class="font-serif font-bold text-lg text-gala-gold">Remise à Zéro</h3>
+        <button type="button" onclick="closeModal('reset-modal')" class="text-slate-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <p class="text-xs text-slate-300 leading-relaxed">
+        Cette action remet à zéro toutes les notes (Tour 1, 2, 3), les pronostics, les réactions et revient au Tour 1 tout en conservant votre promotion de l'année.
+      </p>
+      <label class="flex items-center gap-2.5 p-3 rounded-2xl bg-[#060914] border border-white/10 cursor-pointer text-xs">
+        <input id="reset-clear-guests" type="checkbox" checked class="rounded text-gala-gold" />
+        <span>Effacer aussi tous les autres invités (ne garder que le profil actif)</span>
+      </label>
+      <div class="flex justify-end gap-2 pt-2">
+        <button type="button" onclick="closeModal('reset-modal')" class="px-4 py-2 rounded-xl bg-white/5 text-xs font-semibold">Annuler</button>
+        <button type="button" onclick="executeFullReset()" class="px-5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold">Tout remettre à zéro</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL GESTIONNAIRE ANNUEL DES CANDIDATES -->
+  <div id="candidates-manager-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+    <div class="bg-[#0D1326] border border-white/15 rounded-3xl max-w-2xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden text-white">
+      <div class="p-5 border-b border-white/10 flex items-center justify-between">
+        <div>
+          <h3 class="font-serif font-bold text-lg text-gala-gold">Gestion de la Promotion</h3>
+          <p class="text-xs text-slate-400">Adaptez le titre et les candidates chaque année</p>
+        </div>
+        <button type="button" onclick="closeModal('candidates-manager-modal')" class="text-slate-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+
+      <div class="p-5 overflow-y-auto space-y-5 text-xs">
+        <!-- Nom de l'édition -->
+        <div class="p-4 rounded-2xl bg-[#060914] border border-white/10 space-y-2">
+          <label class="font-bold uppercase tracking-wider text-[11px] text-gala-gold">Titre de l'édition :</label>
+          <div class="flex gap-2">
+            <input id="edition-title-input" type="text" placeholder="Ex: Miss France 2027" class="flex-1 bg-[#0D1326] border border-white/15 rounded-xl px-3.5 py-2 text-sm font-bold text-white focus:outline-none focus:border-gala-gold" />
+            <button type="button" onclick="saveEditionTitle()" class="px-4 py-2 rounded-xl gold-gradient-bg text-gala-bg font-extrabold">Renommer</button>
+          </div>
+        </div>
+
+        <!-- Import structuré garanti sans fausses cartes -->
+        <div class="p-4 rounded-2xl bg-[#060914] border border-white/10 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-1.5">
+            <label class="font-bold uppercase tracking-wider text-[11px] text-emerald-400">Import Rapide depuis miss-france.fr ou Texte :</label>
+            <div class="flex items-center gap-2">
+              <a href="https://miss-france.fr/concours/candidates" target="_blank" rel="noopener noreferrer" class="text-[11px] px-2.5 py-1 rounded-lg bg-white/10 border border-white/15 text-white font-bold hover:bg-white/20">↗ Ouvrir miss-france.fr</a>
+              <button type="button" onclick="copyAiPromptHelper()" class="text-[11px] px-2.5 py-1 rounded-lg bg-gala-gold/15 border border-gala-gold/40 text-gala-gold font-bold hover:bg-gala-gold/25">✨ Consigne IA</button>
+              <button type="button" onclick="loadCurrentListInImporter()" class="text-[11px] text-slate-300 underline font-semibold">Liste actuelle</button>
+            </div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-white/5 border border-white/10 text-[11px] text-slate-300 space-y-1">
+            <div><strong>Depuis le site officiel :</strong> Sur <span class="text-gala-gold font-semibold">miss-france.fr/concours/candidates</span>, faites <kbd class="px-1.5 py-0.5 rounded bg-white/10 text-[10px]">Ctrl+U</kbd> (code source), <kbd class="px-1.5 py-0.5 rounded bg-white/10 text-[10px]">Ctrl+A</kbd>, <kbd class="px-1.5 py-0.5 rounded bg-white/10 text-[10px]">Ctrl+C</kbd>, collez ci-dessous puis cliquez sur <strong>« Importer depuis miss-france.fr »</strong> !</div>
+            <div><strong>Ou liste manuelle :</strong> <code class="text-gala-gold">Miss Région - Prénom Nom - Âge - Taille - https://lien-photo.jpg</code></div>
+          </div>
+          <textarea id="bulk-candidates-textarea" rows="4" placeholder="Collez ici le code source HTML de miss-france.fr/concours/candidates (Ctrl+U -> Ctrl+A -> Ctrl+C) ou votre liste ligne par ligne..." class="w-full bg-[#0D1326] border border-white/15 rounded-xl p-2.5 text-xs text-white font-mono focus:outline-none focus:border-emerald-400"></textarea>
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+            <label class="flex items-center gap-2 cursor-pointer text-[11px] text-slate-300">
+              <input id="bulk-reset-scores" type="checkbox" checked class="rounded text-emerald-500" />
+              <span>Remettre les votes à zéro pour cette nouvelle année</span>
+            </label>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="extractPhotosFromWebHtml()" class="px-3.5 py-2 rounded-xl bg-gala-gold/20 hover:bg-gala-gold/30 border border-gala-gold/40 text-gala-gold font-extrabold">
+                Importer depuis miss-france.fr
+              </button>
+              <button type="button" onclick="applyBulkCandidatesImport()" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold">
+                Importer la liste texte
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Édition ligne par ligne -->
+        <div class="space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="font-bold uppercase tracking-wider text-[11px] text-slate-300">Candidates (<span id="manager-count">31</span>) :</span>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" onclick="clearAllCandidatePhotos()" class="px-2.5 py-1 rounded-lg bg-rose-950/50 border border-rose-500/30 text-rose-300 font-semibold hover:bg-rose-950">Vider les photos</button>
+              <button type="button" onclick="restoreDefaultCandidates()" class="px-2.5 py-1 rounded-lg bg-white/5 text-slate-300 font-semibold hover:bg-white/10">Liste par défaut</button>
+              <button type="button" onclick="addCandidateRowInManager()" class="px-3 py-1 rounded-lg bg-gala-gold/15 text-gala-gold border border-gala-gold/30 font-bold">+ Ajouter</button>
+            </div>
+          </div>
+          <div id="manager-candidates-list" class="space-y-2 max-h-64 overflow-y-auto pr-1"></div>
+        </div>
+
+        <!-- Sauvegarde / Restauration fichier JSON -->
+        <div class="p-4 rounded-2xl bg-[#060914] border border-white/10 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="font-bold uppercase tracking-wider text-[11px] text-gala-gold">Sauvegarde sur votre appareil</div>
+            <div class="text-[11px] text-slate-400">Conservez votre liste et vos photos d'une année sur l'autre</div>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="downloadPromotionBackup()" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-bold flex items-center gap-1.5">
+              <i data-lucide="download" class="w-3.5 h-3.5 text-gala-gold"></i>
+              <span>Télécharger (.json)</span>
+            </button>
+            <label for="upload-promotion-backup" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-bold flex items-center gap-1.5 cursor-pointer">
+              <i data-lucide="upload" class="w-3.5 h-3.5 text-emerald-400"></i>
+              <span>Charger un fichier</span>
+              <input id="upload-promotion-backup" type="file" accept=".json,application/json" onchange="uploadPromotionBackup(event)" class="hidden" />
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-4 bg-[#060914] border-t border-white/10 flex justify-end gap-2">
+        <button type="button" onclick="closeModal('candidates-manager-modal')" class="px-4 py-2 rounded-xl bg-white/5 text-xs font-semibold">Fermer</button>
+        <button type="button" onclick="saveCandidatesFromManager()" class="px-5 py-2.5 rounded-xl gold-gradient-bg text-gala-bg text-xs font-extrabold">Sauvegarder</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL ZOOM PORTRAIT PLEIN ÉCRAN (LIGHTBOX CANDIDATE) -->
+  <div id="photo-lightbox-modal" onclick="if(event.target===this) closeModal('photo-lightbox-modal')" class="fixed inset-0 z-50 hidden items-center justify-center p-2 sm:p-5 bg-black/95 backdrop-blur-xl">
+    <div class="relative max-w-3xl w-full max-h-[96vh] flex flex-col items-center justify-center gap-3">
+      <button type="button" onclick="closeModal('photo-lightbox-modal')" class="absolute top-2 right-2 z-20 w-11 h-11 rounded-full bg-black/75 hover:bg-gala-gold hover:text-gala-bg border border-white/25 text-white flex items-center justify-center shadow-xl transition-all">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <button type="button" onclick="navigatePhotoLightbox(-1, event)" class="absolute left-2 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-black/75 hover:bg-gala-gold hover:text-gala-bg border border-white/25 text-white flex items-center justify-center shadow-xl transition-all">
+        <i data-lucide="chevron-left" class="w-6 h-6"></i>
+      </button>
+      <button type="button" onclick="navigatePhotoLightbox(1, event)" class="absolute right-2 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-black/75 hover:bg-gala-gold hover:text-gala-bg border border-white/25 text-white flex items-center justify-center shadow-xl transition-all">
+        <i data-lucide="chevron-right" class="w-6 h-6"></i>
+      </button>
+
+      <div id="lightbox-photo-container" class="w-full flex items-center justify-center overflow-hidden rounded-3xl border-2 border-gala-gold/50 bg-[#060914] shadow-2xl min-h-[50vh]">
+        <img id="lightbox-photo-img" src="" alt="Portrait Candidate" class="max-h-[78vh] w-auto max-w-full object-contain" />
+        <div id="lightbox-photo-fallback" class="hidden flex-col items-center justify-center p-10 text-center space-y-3">
+          <div id="lightbox-photo-initials" class="w-28 h-28 rounded-full gold-gradient-bg text-gala-bg font-serif text-4xl font-extrabold flex items-center justify-center shadow-xl"></div>
+          <p class="text-xs text-slate-400">Aucune photo enregistrée pour cette candidate.<br/>Ajoutez son lien photo dans <strong>Régie → Promotion & Année</strong>.</p>
+        </div>
+      </div>
+
+      <div class="px-5 py-3 rounded-2xl bg-[#0D1326]/95 border border-gala-gold/30 text-center shadow-xl w-full max-w-md">
+        <div id="lightbox-photo-region" class="font-serif text-xl sm:text-2xl font-bold text-gala-gold"></div>
+        <div id="lightbox-photo-details" class="text-xs sm:text-sm text-slate-200 font-medium mt-0.5"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL BILAN HUMORISTIQUE DU JURY, MÉDAILLES & RÉCAP DE LA SOIRÉE -->
+  <div id="jury-awards-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+    <div class="bg-[#0D1326] border border-gala-gold/30 rounded-3xl max-w-lg w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden text-white">
+      <div class="p-5 border-b border-white/10 flex items-center justify-between">
+        <div>
+          <h3 id="jury-awards-title" class="font-serif font-bold text-lg text-gala-gold">Palmarès du Jury & Pronostics</h3>
+          <p id="jury-awards-subtitle" class="text-xs text-slate-400">Comparaison avec les résultats officiels TV</p>
+        </div>
+        <button type="button" onclick="closeModal('jury-awards-modal')" class="text-slate-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div id="jury-awards-body" class="p-5 overflow-y-auto space-y-3 text-xs"></div>
+      <div class="p-4 bg-[#060914] border-t border-white/10 flex flex-wrap justify-between gap-2">
+        <button type="button" onclick="sharePalmaresPDF()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center gap-1.5">
+          <i data-lucide="file-down" class="w-3.5 h-3.5"></i>
+          <span>Partager le Bilan PDF</span>
+        </button>
+        <button type="button" onclick="closeModal('jury-awards-modal')" class="px-6 py-2.5 rounded-xl gold-gradient-bg text-gala-bg text-xs font-extrabold">Continuer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL RÉSULTATS TV OFFICIELS (ADMIN DU SALON) -->
+  <div id="tv-results-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+    <div class="bg-[#0D1326] border border-gala-gold/40 rounded-3xl max-w-2xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden text-white">
+      <div class="p-5 border-b border-white/10 flex items-center justify-between">
+        <div>
+          <h3 id="tv-results-title" class="font-serif font-bold text-lg text-gala-gold">Résultats Officiels TV (Admin)</h3>
+          <p id="tv-results-subtitle" class="text-xs text-slate-300">Sélectionnez les vraies qualifiées annoncées à l'antenne</p>
+        </div>
+        <button type="button" onclick="closeModal('tv-results-modal')" class="text-slate-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div id="tv-results-body" class="p-5 overflow-y-auto space-y-3 text-xs"></div>
+      <div class="p-4 bg-[#060914] border-t border-white/10 flex flex-wrap justify-between items-center gap-2">
+        <div id="tv-results-counter" class="text-xs font-bold text-gala-gold">0 sélectionnée(s)</div>
+        <div class="flex gap-2">
+          <button type="button" onclick="closeModal('tv-results-modal')" class="px-4 py-2 rounded-xl bg-white/5 text-xs font-semibold">Annuler</button>
+          <button type="button" onclick="confirmOfficialTvResults()" class="px-5 py-2.5 rounded-xl gold-gradient-bg text-gala-bg text-xs font-extrabold shadow-lg">
+            Valider les Résultats TV
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL SALON CLOUD MULTI-APPAREILS (FIREBASE) -->
+  <div id="sync-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+    <div class="bg-[#0D1326] border border-white/15 rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl text-white">
+      <div class="flex items-center justify-between">
+        <h3 class="font-serif font-bold text-lg text-gala-gold">Salon Cloud en Direct</h3>
+        <button type="button" onclick="closeModal('sync-modal')" class="text-slate-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <p class="text-xs text-slate-300 leading-relaxed">
+        Synchronisation Cloud permanente : même si un téléphone se met en veille ou change de réseau, les votes restent sauvegardés et synchronisés en temps réel.
+      </p>
+
+      <!-- État actif si connecté -->
+      <div id="sync-active-panel" class="hidden p-4 rounded-2xl bg-emerald-950/40 border border-emerald-500/30 space-y-3">
+        <div class="flex items-center justify-between">
+          <div>
+            <div class="text-[10px] uppercase font-bold text-emerald-300">Salon Cloud Connecté</div>
+            <div id="sync-code-display" class="text-2xl font-black font-mono tracking-widest text-white">----</div>
+          </div>
+          <button type="button" onclick="copySyncCode()" class="px-3.5 py-2 rounded-xl bg-emerald-500 text-slate-950 text-xs font-extrabold">Copier le lien</button>
+        </div>
+        <div class="text-xs text-emerald-200 flex items-center justify-between pt-2 border-t border-emerald-500/20">
+          <span id="sync-peers-count">Cloud Firebase actif • Résiste à la veille</span>
+          <button type="button" onclick="disconnectSync()" class="text-rose-400 font-bold underline">Quitter</button>
+        </div>
+      </div>
+
+      <!-- État initial pour créer ou rejoindre -->
+      <div id="sync-setup-panel" class="space-y-3">
+        <button type="button" onclick="hostRoom()" class="w-full py-3.5 rounded-2xl gold-gradient-bg text-gala-bg text-xs font-extrabold shadow-lg">
+          Créer un nouveau salon Cloud
+        </button>
+
+        <div class="relative flex py-1 items-center">
+          <div class="flex-grow border-t border-white/10"></div>
+          <span class="flex-shrink mx-3 text-[10px] font-bold uppercase text-slate-500">ou rejoindre</span>
+          <div class="flex-grow border-t border-white/10"></div>
+        </div>
+
+        <div class="flex gap-2">
+          <input id="join-room-input" type="text" maxlength="6" placeholder="CODE (ex: A7K2)" onkeydown="if(event.key==='Enter') joinRoom()" class="flex-1 bg-[#060914] border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white uppercase font-mono font-bold tracking-widest text-center focus:outline-none focus:border-gala-gold" />
+          <button type="button" onclick="joinRoom()" class="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white text-xs font-bold">
+            Rejoindre
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const APP_VERSION = '2.7.0';
+    const STORAGE_KEY = 'miss_france_canva_state_v2';
+    const ROOM_STORAGE_KEY = 'miss_france_active_room_v2';
+    const CLIENT_ID = 'client_' + Math.random().toString(36).slice(2, 10) + '_' + Date.now().toString(36);
+
+    const FIREBASE_CONFIG = {
+      apiKey: "AIzaSyCVB--1avMNxNjRtCvVBexsIDpgLS15HNM",
+      authDomain: "miss-france-famille.firebaseapp.com",
+      databaseURL: "https://miss-france-famille-default-rtdb.europe-west1.firebasedatabase.app",
+      projectId: "miss-france-famille",
+      storageBucket: "miss-france-famille.firebasestorage.app",
+      messagingSenderId: "496819330912",
+      appId: "1:496819330912:web:4fffeeb52c72183dd40805"
+    };
+
+    const DEFAULT_CANDIDATES = [
+      { id: 1, region: 'Miss Alsace', name: 'Chiara Blazevic', age: '24 ans', height: '1,76 m', photo: '' },
+      { id: 2, region: 'Miss Aquitaine', name: 'Solène Videau', age: '22 ans', height: '1,74 m', photo: '' },
+      { id: 3, region: 'Miss Auvergne', name: 'Lina Berthelier', age: '24 ans', height: '1,73 m', photo: '' },
+      { id: 4, region: 'Miss Bourgogne', name: 'Ilona Perrot', age: '23 ans', height: '1,76 m', photo: '' },
+      { id: 5, region: 'Miss Bretagne', name: 'Margot Ferré-Bernard', age: '20 ans', height: '1,71 m', photo: '' },
+      { id: 6, region: 'Miss Centre-Val de Loire', name: 'Justine Bourrelier', age: '26 ans', height: '1,76 m', photo: '' },
+      { id: 7, region: 'Miss Champagne-Ardenne', name: 'Céline Leduc', age: '24 ans', height: '1,83 m', photo: '' },
+      { id: 8, region: 'Miss Corse', name: 'Satine Nomary', age: '20 ans', height: '1,76 m', photo: '' },
+      { id: 9, region: "Miss Côte d'Azur", name: 'May Haoues', age: '19 ans', height: '1,74 m', photo: '' },
+      { id: 10, region: 'Miss Franche-Comté', name: 'Emma Ninot', age: '21 ans', height: '1,74 m', photo: '' },
+      { id: 11, region: 'Miss Guadeloupe', name: 'Julia Désirée', age: '20 ans', height: '1,81 m', photo: '' },
+      { id: 12, region: 'Miss Guyane', name: 'Sandra Justine', age: '23 ans', height: '1,77 m', photo: '' },
+      { id: 13, region: 'Miss Île-de-France', name: 'Camilla Alash', age: '24 ans', height: '1,81 m', photo: '' },
+      { id: 14, region: 'Miss Languedoc', name: 'Candice Gauch', age: '29 ans', height: '1,76 m', photo: '' },
+      { id: 15, region: 'Miss Limousin', name: 'Élise Escuriol', age: '22 ans', height: '1,74 m', photo: '' },
+      { id: 16, region: 'Miss Lorraine', name: 'Léane Froment', age: '21 ans', height: '1,72 m', photo: '' },
+      { id: 17, region: 'Miss Martinique', name: 'Maureen-Alycia Lucéa-Merlin', age: '24 ans', height: '1,76 m', photo: '' },
+      { id: 18, region: 'Miss Mayotte', name: 'Emma Saïd Issouf', age: '24 ans', height: '1,76 m', photo: '' },
+      { id: 19, region: 'Miss Midi-Pyrénées', name: 'Carla Rachail', age: '23 ans', height: '1,73 m', photo: '' },
+      { id: 20, region: 'Miss Nord-Pas-de-Calais', name: 'Shana Mendes', age: '18 ans', height: '1,75 m', photo: '' },
+      { id: 21, region: 'Miss Normandie', name: 'Pauline Gourlez', age: '22 ans', height: '1,71 m', photo: '' },
+      { id: 22, region: 'Miss Nouvelle-Calédonie', name: 'Lana Prost', age: '18 ans', height: '1,75 m', photo: '' },
+      { id: 23, region: 'Miss Pays de la Loire', name: 'Maëlle Hamon', age: '23 ans', height: '1,72 m', photo: '' },
+      { id: 24, region: 'Miss Picardie', name: 'Marie Villez', age: '26 ans', height: '1,73 m', photo: '' },
+      { id: 25, region: 'Miss Poitou-Charentes', name: 'Mandy Goudal', age: '38 ans', height: '1,74 m', photo: '' },
+      { id: 26, region: 'Miss Provence', name: 'Ophélie Vitalbo', age: '28 ans', height: '1,71 m', photo: '' },
+      { id: 27, region: 'Miss Réunion', name: 'Laetitia Roguet', age: '21 ans', height: '1,72 m', photo: '' },
+      { id: 28, region: 'Miss Rhône-Alpes', name: 'Julia Grid-Costantino', age: '23 ans', height: '1,74 m', photo: '' },
+      { id: 29, region: 'Miss Roussillon', name: 'Juliette Gauthier', age: '23 ans', height: '1,74 m', photo: '' },
+      { id: 30, region: 'Miss Saint-Martin et Saint-Barthélemy', name: 'Naïla Parotte', age: '22 ans', height: '1,83 m', photo: '' },
+      { id: 31, region: 'Miss Tahiti', name: 'Leia Diard', age: '22 ans', height: '1,72 m', photo: '' }
+    ];
+
+    let state = loadState();
+    let activeTab = 'vote';
+    let currentCardIndex = 0;
+    let searchQuery = '';
+    let filterUnvotedOnly = false;
+    let rankingFilterRound = 'all';
+    let audioCtx = null;
+
+    // État édition de profil
+    let newProfileTempAvatar = null;
+    let editingProfileVoter = null;
+    let editingProfileAvatar = null;
+
+    // État Lightbox Zoom Portrait
+    let lightboxCurrentCandidateId = null;
+
+    // Variables Firebase Realtime Sync
+    let firebaseDb = null;
+    let roomRef = null;
+    let currentRoomCode = null;
+    let isRemoteUpdate = false;
+    let lastKnownReactionId = null;
+    let lastKnownAnnouncementId = null;
+    let lastKnownValidationId = null;
+    let lastKnownRound = state.round;
+    let tempTvSelectedIds = [];
+    let isSyncingToCloud = false;
+    let isRoomCreator = localStorage.getItem('miss_france_is_room_creator') === 'true';
+    // Variables de bascule HTTPS REST & BroadcastChannel (sans WebSocket externe bloqué)
+    let syncTransport = 'firebase'; // 'firebase' | 'rest' | 'local'
+    let restBucketId = null;
+    let restPollTimer = null;
+    let lastPushedHash = '';
+    let localBroadcastChannel = null;
+    const ROOM_REGISTRY_KEY = 'miss_france_room_registry_v1';
+
+    function refreshIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    }
+
+    function normalizeRegionKey(str) {
+      return String(str || '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/^miss\s+/, '')
+        .replace(/[^a-z0-9]/g, '');
+    }
+
+    function sanitizeCandidates(list) {
+      if (!Array.isArray(list) || !list.length) return JSON.parse(JSON.stringify(DEFAULT_CANDIDATES));
+      const clean = list
+        .filter(c => c && normalizeRegionKey(c.region) !== 'france')
+        .map((c, i) => {
+          let photo = (c.photo || '').trim();
+          if (photo.includes('upload.wikimedia.org/wikipedia/commons/thumb/5/53/Miss_France_2025')) {
+            photo = '';
+          }
+          const defMatch = DEFAULT_CANDIDATES.find(d => normalizeRegionKey(d.region) === normalizeRegionKey(c.region));
+          const isOld2026 = c.name === 'Julie Decroix' || c.name === 'Hinaupoko Devèze';
+          return {
+            id: c.id || (i + 1),
+            region: String(c.region || '').trim(),
+            name: (!isOld2026 && String(c.name || '').trim()) ? String(c.name || '').trim() : (defMatch ? defMatch.name : ''),
+            age: (!isOld2026 && String(c.age || '').trim()) ? String(c.age || '').trim() : (defMatch ? defMatch.age : ''),
+            height: (!isOld2026 && String(c.height || '').trim()) ? String(c.height || '').trim() : (defMatch ? defMatch.height : ''),
+            photo
+          };
+        });
+      return clean.length ? clean : JSON.parse(JSON.stringify(DEFAULT_CANDIDATES));
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY) || sessionStorage.getItem(STORAGE_KEY + '_backup');
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            editionTitle: parsed.editionTitle || 'Miss France 2027',
+            candidates: sanitizeCandidates(parsed.candidates),
+            round: parsed.round || 'tour1',
+            voters: Array.isArray(parsed.voters) && parsed.voters.length ? parsed.voters : ['CEDRIC', 'LEANE', 'ALICE'],
+            activeVoter: parsed.activeVoter || 'CEDRIC',
+            voterProfiles: parsed.voterProfiles || {
+              CEDRIC: { avatar: null, bio: 'Président du jury familial' },
+              LEANE: { avatar: null, bio: 'Experte défilé & robes de soirée' },
+              ALICE: { avatar: null, bio: 'Inflexible sur l’éloquence' }
+            },
+            scores: parsed.scores || { tour1: {}, tour2: {}, tour3: {} },
+            qualifiers: parsed.qualifiers || { tour1: {}, tour2: {}, tour3: {} },
+            validated: parsed.validated || { tour1: {}, tour2: {}, tour3: {} },
+            officialTvResults: parsed.officialTvResults || { tour1: [], tour2: [], podium: [] },
+            top15Ids: Array.isArray(parsed.top15Ids) ? parsed.top15Ids : [],
+            top5Ids: Array.isArray(parsed.top5Ids) ? parsed.top5Ids : [],
+            podium: parsed.podium || { missFrance: null, dauphine1: null, dauphine2: null, dauphine3: null, dauphine4: null },
+            reactions: parsed.reactions || {},
+            lastReaction: parsed.lastReaction || null,
+            lastAnnouncement: parsed.lastAnnouncement || null,
+            lastValidationEvent: parsed.lastValidationEvent || null,
+            soundEnabled: parsed.soundEnabled !== undefined ? parsed.soundEnabled : true,
+            darkMode: parsed.darkMode !== undefined ? parsed.darkMode : true,
+            updatedAt: parsed.updatedAt || Date.now()
+          };
+        }
+      } catch (e) {}
+      return {
+        editionTitle: 'Miss France 2027',
+        candidates: JSON.parse(JSON.stringify(DEFAULT_CANDIDATES)),
+        round: 'tour1',
+        voters: ['CEDRIC', 'LEANE', 'ALICE'],
+        activeVoter: 'CEDRIC',
+        voterProfiles: {
+          CEDRIC: { avatar: null, bio: 'Président du jury familial' },
+          LEANE: { avatar: null, bio: 'Experte défilé & robes de soirée' },
+          ALICE: { avatar: null, bio: 'Inflexible sur l’éloquence' }
+        },
+        scores: { tour1: {}, tour2: {}, tour3: {} },
+        qualifiers: { tour1: {}, tour2: {}, tour3: {} },
+        validated: { tour1: {}, tour2: {}, tour3: {} },
+        officialTvResults: { tour1: [], tour2: [], podium: [] },
+        top15Ids: [],
+        top5Ids: [],
+        podium: { missFrance: null, dauphine1: null, dauphine2: null, dauphine3: null, dauphine4: null },
+        reactions: {},
+        lastReaction: null,
+        lastAnnouncement: null,
+        lastValidationEvent: null,
+        soundEnabled: true,
+        darkMode: true,
+        updatedAt: Date.now()
+      };
+    }
+
+    function saveState() {
+      try {
+        state.updatedAt = Date.now();
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        sessionStorage.setItem(STORAGE_KEY + '_backup', JSON.stringify(state));
+        if (!isRemoteUpdate) {
+          if (localBroadcastChannel && currentRoomCode) {
+            localBroadcastChannel.postMessage({ room: currentRoomCode, sender: CLIENT_ID, state });
+          }
+          if (syncTransport === 'rest' && currentRoomCode) {
+            pushStateToRestCloud();
+          } else if (syncTransport === 'local' && currentRoomCode) {
+            updateSyncUI('connected', currentRoomCode);
+          } else if (roomRef) {
+            pushStateToCloud();
+          }
+        }
+      } catch (e) {}
+    }
+
+    // --- SYNCHRONISATION MULTI-APPAREILS (FIREBASE + BASCULE HTTPS REST SANS WEBSOCKET) ---
+    function initLocalChannel(code) {
+      try {
+        if (localBroadcastChannel) localBroadcastChannel.close();
+        if (typeof BroadcastChannel !== 'undefined') {
+          localBroadcastChannel = new BroadcastChannel('miss_france_room_' + code);
+          localBroadcastChannel.onmessage = (ev) => {
+            if (!ev.data || ev.data.sender === CLIENT_ID || ev.data.room !== currentRoomCode) return;
+            applyIncomingRemoteState(ev.data.state);
+          };
+        }
+      } catch (e) {}
+    }
+
+    function applyIncomingRemoteState(remote) {
+      if (!remote || remote.lastSender === CLIENT_ID) return;
+      isRemoteUpdate = true;
+
+      if (remote.lastReaction && remote.lastReaction.id !== lastKnownReactionId) {
+        lastKnownReactionId = remote.lastReaction.id;
+        showLiveReactionBanner(remote.lastReaction);
+      }
+
+      if (remote.lastValidationEvent && remote.lastValidationEvent.id !== lastKnownValidationId) {
+        lastKnownValidationId = remote.lastValidationEvent.id;
+        if (remote.lastValidationEvent.voter !== state.activeVoter) {
+          showQualificationNotificationPopup(remote.lastValidationEvent, remote);
+        }
+      }
+
+      if (remote.lastAnnouncement && remote.lastAnnouncement.id !== lastKnownAnnouncementId) {
+        lastKnownAnnouncementId = remote.lastAnnouncement.id;
+        if (remote.lastAnnouncement.type === 'top15') {
+          playSound('fanfare');
+          launchConfetti(true);
+          showToast(`TF1 : Les 12 demi-finalistes officielles sont publiées !`);
+        } else if (remote.lastAnnouncement.type === 'top5') {
+          playSound('fanfare');
+          launchConfetti(true);
+          showToast(`TF1 : Les 5 finalistes officielles sont publiées !`);
+        } else if (remote.lastAnnouncement.type === 'podium') {
+          playSound('fanfare');
+          launchConfetti(true);
+          showToast(`Le sacre officiel de Miss France est publié !`);
+        }
+      }
+
+      const prevRound = state.round;
+      state = {
+        editionTitle: remote.editionTitle || state.editionTitle || 'Miss France 2027',
+        candidates: sanitizeCandidates(remote.candidates || state.candidates),
+        round: remote.round || 'tour1',
+        voters: Array.isArray(remote.voters) && remote.voters.length ? remote.voters : state.voters,
+        activeVoter: state.activeVoter,
+        voterProfiles: remote.voterProfiles || state.voterProfiles || {},
+        scores: remote.scores || { tour1: {}, tour2: {}, tour3: {} },
+        qualifiers: remote.qualifiers || { tour1: {}, tour2: {}, tour3: {} },
+        validated: remote.validated || { tour1: {}, tour2: {}, tour3: {} },
+        officialTvResults: remote.officialTvResults || { tour1: [], tour2: [], podium: [] },
+        top15Ids: Array.isArray(remote.top15Ids) ? remote.top15Ids : [],
+        top5Ids: Array.isArray(remote.top5Ids) ? remote.top5Ids : [],
+        podium: remote.podium || { missFrance: null, dauphine1: null, dauphine2: null, dauphine3: null, dauphine4: null },
+        reactions: remote.reactions || {},
+        lastReaction: remote.lastReaction || null,
+        lastAnnouncement: remote.lastAnnouncement || null,
+        lastValidationEvent: remote.lastValidationEvent || null,
+        soundEnabled: state.soundEnabled,
+        darkMode: state.darkMode,
+        updatedAt: remote.updatedAt || Date.now()
+      };
+
+      if (prevRound !== state.round) {
+        currentCardIndex = 0;
+        lastKnownRound = state.round;
+        if (state.round === 'podium') activeTab = 'podium';
+      }
+
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+      render();
+      isRemoteUpdate = false;
+    }
+
+    function getSavedRoomRegistry() {
+      try {
+        return JSON.parse(localStorage.getItem(ROOM_REGISTRY_KEY) || '{}');
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveRoomRegistryEntry(code, bucketId) {
+      try {
+        const reg = getSavedRoomRegistry();
+        reg[code.toUpperCase()] = bucketId;
+        localStorage.setItem(ROOM_REGISTRY_KEY, JSON.stringify(reg));
+      } catch (e) {}
+    }
+
+    function buildSyncPayload() {
+      const payload = JSON.parse(JSON.stringify(state));
+      payload.lastSender = CLIENT_ID;
+      // Évite de dépasser la taille maximale des requêtes REST avec de lourdes photos base64
+      if (Array.isArray(payload.candidates)) {
+        payload.candidates = payload.candidates.map(c => ({
+          ...c,
+          photo: (c.photo && c.photo.startsWith('data:') && c.photo.length > 40000) ? '' : c.photo
+        }));
+      }
+      if (payload.voterProfiles) {
+        Object.keys(payload.voterProfiles).forEach(k => {
+          const av = payload.voterProfiles[k] && payload.voterProfiles[k].avatar;
+          if (av && av.startsWith('data:') && av.length > 40000) {
+            payload.voterProfiles[k].avatar = null;
+          }
+        });
+      }
+      return payload;
+    }
+
+    async function pushStateToRestCloud() {
+      if (!restBucketId || !currentRoomCode) return;
+      try {
+        const payload = buildSyncPayload();
+        const serialized = JSON.stringify(payload);
+        lastPushedHash = serialized.length + '_' + (payload.updatedAt || 0);
+        await fetch(`https://jsonblob.com/api/jsonBlob/${restBucketId}`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: serialized
+        });
+        updateSyncUI('connected', currentRoomCode);
+      } catch (e) {
+        // Reste actif en synchronisation locale entre onglets si le réseau externe est filtré
+        syncTransport = 'local';
+        updateSyncUI('connected', currentRoomCode);
+      }
+    }
+
+    function startRestPollingLoop() {
+      if (restPollTimer) clearInterval(restPollTimer);
+      restPollTimer = setInterval(async () => {
+        if (syncTransport !== 'rest' || !restBucketId || !currentRoomCode) return;
+        try {
+          const res = await fetch(`https://jsonblob.com/api/jsonBlob/${restBucketId}`, {
+            method: 'GET',
+            headers: { 'Accept': 'application/json' }
+          });
+          if (!res.ok) return;
+          const remote = await res.json();
+          if (remote && remote.lastSender !== CLIENT_ID && (remote.updatedAt || 0) > (state.updatedAt || 0)) {
+            applyIncomingRemoteState(remote);
+          }
+        } catch (e) {}
+      }, 3000);
+    }
+
+    async function startHttpsRestFallbackRoom(code, asHost, existingBucketId = null) {
+      if (roomRef) {
+        try { roomRef.off(); } catch (e) {}
+        roomRef = null;
+      }
+      if (restPollTimer) {
+        clearInterval(restPollTimer);
+        restPollTimer = null;
+      }
+
+      const cleanCode = code.toUpperCase();
+      currentRoomCode = cleanCode;
+      localStorage.setItem(ROOM_STORAGE_KEY, cleanCode);
+      initLocalChannel(cleanCode);
+      updateSyncUI('syncing', cleanCode);
+
+      const reg = getSavedRoomRegistry();
+      const targetBucket = existingBucketId || reg[cleanCode] || null;
+
+      try {
+        if (targetBucket) {
+          restBucketId = targetBucket;
+          syncTransport = 'rest';
+          saveRoomRegistryEntry(cleanCode, restBucketId);
+          const res = await fetch(`https://jsonblob.com/api/jsonBlob/${restBucketId}`, {
+            headers: { 'Accept': 'application/json' }
+          });
+          if (res.ok) {
+            const remote = await res.json();
+            if (remote && !asHost) {
+              applyIncomingRemoteState(remote);
+            } else if (asHost) {
+              await pushStateToRestCloud();
+            }
+            startRestPollingLoop();
+            updateSyncUI('connected', cleanCode);
+            showToast(`Salon Cloud ${cleanCode} connecté !`);
+            return;
+          }
+        }
+
+        // Création d'un nouveau conteneur Cloud HTTPS via POST
+        const payload = buildSyncPayload();
+        const createRes = await fetch('https://jsonblob.com/api/jsonBlob', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+
+        if (createRes.ok) {
+          const loc = createRes.headers.get('Location') || createRes.headers.get('X-jsonblob') || '';
+          const extractedId = loc.split('/').filter(Boolean).pop();
+          if (extractedId) {
+            restBucketId = extractedId;
+            syncTransport = 'rest';
+            saveRoomRegistryEntry(cleanCode, restBucketId);
+            startRestPollingLoop();
+            updateSyncUI('connected', cleanCode);
+            showToast(`Salon Cloud ${cleanCode} créé et prêt !`);
+            return;
+          }
+        }
+        throw new Error('REST Cloud indisponible');
+      } catch (e) {
+        // Bascule propre en mode Salon Local (multi-onglets sans erreur réseau)
+        syncTransport = 'local';
+        restBucketId = null;
+        updateSyncUI('connected', cleanCode);
+        showToast(`Salon ${cleanCode} actif (mode local multi-onglets).`);
+      }
+    }
+
+    function initFirebase() {
+      if (firebaseDb) return firebaseDb;
+      try {
+        if (!window.firebase) {
+          throw new Error('SDK Firebase non chargé.');
+        }
+        if (!firebase.apps.length) {
+          firebase.initializeApp(FIREBASE_CONFIG);
+        }
+        firebaseDb = firebase.database();
+      } catch (e) {
+        console.warn('Firebase indisponible, bascule HTTPS REST:', e);
+      }
+      return firebaseDb;
+    }
+
+    function pushStateToCloud(onComplete) {
+      if (syncTransport === 'rest') {
+        pushStateToRestCloud().then(() => {
+          if (typeof onComplete === 'function') onComplete(true);
+        });
+        return;
+      }
+      if (syncTransport === 'local') {
+        if (typeof onComplete === 'function') onComplete(true);
+        return;
+      }
+      if (!roomRef) return;
+      isSyncingToCloud = true;
+      updateSyncUI('syncing', currentRoomCode);
+      const payload = buildSyncPayload();
+      roomRef.set(payload)
+        .then(() => {
+          isSyncingToCloud = false;
+          updateSyncUI('connected', currentRoomCode);
+          if (typeof onComplete === 'function') onComplete(true);
+        })
+        .catch((err) => {
+          isSyncingToCloud = false;
+          const isPermDenied = err && (err.code === 'PERMISSION_DENIED' || String(err.message || '').toLowerCase().includes('permission'));
+          if (isPermDenied && currentRoomCode) {
+            startHttpsRestFallbackRoom(currentRoomCode, true).then(() => {
+              if (typeof onComplete === 'function') onComplete(true);
+            });
+            return;
+          }
+          updateSyncUI('error', currentRoomCode);
+          if (typeof onComplete === 'function') onComplete(false);
+        });
+    }
+
+    function attachRoomListener(code, isHosting = false, bucketHint = null) {
+      if (bucketHint) {
+        startHttpsRestFallbackRoom(code, isHosting, bucketHint);
+        return;
+      }
+      const db = initFirebase();
+      if (!db) {
+        startHttpsRestFallbackRoom(code, isHosting);
+        return;
+      }
+      if (roomRef) {
+        roomRef.off();
+      }
+
+      syncTransport = 'firebase';
+      currentRoomCode = code.toUpperCase();
+      localStorage.setItem(ROOM_STORAGE_KEY, currentRoomCode);
+      initLocalChannel(currentRoomCode);
+      roomRef = db.ref('salons/' + currentRoomCode);
+      updateSyncUI('syncing', currentRoomCode);
+
+      if (isHosting) {
+        pushStateToCloud((ok) => {
+          if (ok && syncTransport === 'firebase') {
+            showToast(`Salon Cloud ${currentRoomCode} actif et prêt !`);
+          }
+        });
+      }
+
+      roomRef.on('value', (snapshot) => {
+        if (syncTransport !== 'firebase') return;
+        const remote = snapshot.val();
+        if (!remote) {
+          if (!isHosting) {
+            startHttpsRestFallbackRoom(currentRoomCode, false);
+          }
+          return;
+        }
+
+        updateSyncUI('connected', currentRoomCode);
+        applyIncomingRemoteState(remote);
+      }, (err) => {
+        const isPermDenied = err && (err.code === 'PERMISSION_DENIED' || String(err.message || '').toLowerCase().includes('permission'));
+        if (isPermDenied && currentRoomCode) {
+          startHttpsRestFallbackRoom(currentRoomCode, isHosting);
+          return;
+        }
+        updateSyncUI('error', currentRoomCode);
+      });
+    }
+
+    function hostRoom() {
+      const code = Math.random().toString(36).substring(2, 6).toUpperCase();
+      isRoomCreator = true;
+      localStorage.setItem('miss_france_is_room_creator', 'true');
+      attachRoomListener(code, true);
+      render();
+    }
+
+    function joinRoom(codeParam, bucketHint = null) {
+      const inputEl = document.getElementById('join-room-input');
+      const code = (codeParam || (inputEl ? inputEl.value : '')).trim().toUpperCase();
+      if (!code || code.length < 3) {
+        showToast('Entrez un code de salon valide.');
+        return;
+      }
+      isRoomCreator = false;
+      localStorage.setItem('miss_france_is_room_creator', 'false');
+      attachRoomListener(code, false, bucketHint);
+      render();
+      showToast(`Connexion au salon ${code}...`);
+    }
+
+    function copySyncCode() {
+      if (!currentRoomCode) return;
+      const url = new URL(window.location.href);
+      url.searchParams.set('room', currentRoomCode);
+      if (syncTransport === 'rest' && restBucketId) {
+        url.searchParams.set('b', restBucketId);
+      }
+      const textToCopy = `Rejoins notre jury Miss France en direct ! Lien : ${url.toString()} (Code : ${currentRoomCode})`;
+
+      const tempInput = document.createElement('textarea');
+      tempInput.value = textToCopy;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast(`Lien du salon ${currentRoomCode} copié !`);
+      } catch (e) {
+        showToast(`Code du salon : ${currentRoomCode}`);
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    function disconnectSync() {
+      if (roomRef) {
+        roomRef.off();
+        roomRef = null;
+      }
+      if (restPollTimer) {
+        clearInterval(restPollTimer);
+        restPollTimer = null;
+      }
+      if (localBroadcastChannel) {
+        try { localBroadcastChannel.close(); } catch (e) {}
+        localBroadcastChannel = null;
+      }
+      restBucketId = null;
+      currentRoomCode = null;
+      localStorage.removeItem(ROOM_STORAGE_KEY);
+      updateSyncUI('offline');
+      showToast('Déconnecté du salon.');
+    }
+
+    function updateSyncUI(status, code = '') {
+      const dot = document.getElementById('sync-dot');
+      const btnLabel = document.getElementById('sync-btn-label');
+      const activePanel = document.getElementById('sync-active-panel');
+      const setupPanel = document.getElementById('sync-setup-panel');
+      const codeDisplay = document.getElementById('sync-code-display');
+      const peersCount = document.getElementById('sync-peers-count');
+
+      if (!dot) return;
+
+      if (status === 'connected' || status === 'syncing') {
+        dot.className = status === 'syncing'
+          ? 'w-2 h-2 rounded-full bg-amber-400 animate-ping'
+          : 'w-2 h-2 rounded-full bg-emerald-400 animate-pulse';
+        if (btnLabel) btnLabel.textContent = code || 'Live';
+        if (activePanel) activePanel.classList.remove('hidden');
+        if (setupPanel) setupPanel.classList.add('hidden');
+        if (codeDisplay) codeDisplay.textContent = code;
+        if (peersCount) {
+          if (status === 'syncing') {
+            peersCount.textContent = 'Connexion au salon en cours...';
+          } else if (syncTransport === 'rest') {
+            peersCount.textContent = 'Cloud HTTPS actif • Partagez le lien aux invités';
+          } else if (syncTransport === 'local') {
+            peersCount.textContent = 'Salon Local actif • Synchronisé entre vos onglets';
+          } else {
+            peersCount.textContent = 'Cloud Firebase actif • Résiste à la veille';
+          }
+        }
+      } else if (status === 'error') {
+        dot.className = 'w-2 h-2 rounded-full bg-rose-500 animate-pulse';
+        if (btnLabel) btnLabel.textContent = 'Erreur';
+        if (activePanel) activePanel.classList.remove('hidden');
+        if (setupPanel) setupPanel.classList.add('hidden');
+        if (codeDisplay) codeDisplay.textContent = code || 'ERR';
+        if (peersCount) peersCount.textContent = 'Salon introuvable ou hôte déconnecté';
+      } else {
+        dot.className = 'w-2 h-2 rounded-full bg-slate-500';
+        if (btnLabel) btnLabel.textContent = 'Salon';
+        if (activePanel) activePanel.classList.add('hidden');
+        if (setupPanel) setupPanel.classList.remove('hidden');
+      }
+    }
+
+    // --- GESTIONNAIRE ANNUEL DES CANDIDATES ---
+    function openCandidatesManagerModal() {
+      document.getElementById('edition-title-input').value = state.editionTitle || 'Miss France 2027';
+      renderManagerCandidatesList();
+      openModal('candidates-manager-modal');
+    }
+
+    function saveEditionTitle() {
+      const val = document.getElementById('edition-title-input').value.trim();
+      if (!val) return;
+      state.editionTitle = val;
+      saveState();
+      render();
+      showToast(`Titre mis à jour : ${val}`);
+    }
+
+    function renderManagerCandidatesList() {
+      const container = document.getElementById('manager-candidates-list');
+      document.getElementById('manager-count').textContent = state.candidates.length;
+      container.innerHTML = state.candidates.map((c, idx) => `
+        <div class="p-2.5 rounded-2xl bg-[#060914] border border-white/10 space-y-2" data-cand-row="${idx}">
+          <div class="grid grid-cols-12 gap-1.5 items-center">
+            <input type="text" data-field="region" value="${escapeHtml(c.region)}" placeholder="Région" class="col-span-4 bg-[#0D1326] border border-white/15 rounded-lg px-2 py-1.5 text-xs font-bold text-gala-gold" />
+            <input type="text" data-field="name" value="${escapeHtml(c.name || '')}" placeholder="Prénom Nom" class="col-span-4 bg-[#0D1326] border border-white/15 rounded-lg px-2 py-1.5 text-xs text-white" />
+            <input type="text" data-field="age" value="${escapeHtml(c.age || '')}" placeholder="Âge" class="col-span-2 bg-[#0D1326] border border-white/15 rounded-lg px-1.5 py-1.5 text-xs text-center text-white" />
+            <div class="col-span-2 flex items-center gap-1">
+              <input type="text" data-field="height" value="${escapeHtml(c.height || '')}" placeholder="Taille" class="w-full bg-[#0D1326] border border-white/15 rounded-lg px-1.5 py-1.5 text-xs text-center text-white" />
+              <button type="button" onclick="removeCandidateRowInManager(${idx})" class="text-rose-400 hover:text-rose-300 px-1 font-bold" title="Supprimer">×</button>
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <i data-lucide="image" class="w-3.5 h-3.5 text-slate-400 shrink-0"></i>
+            <input type="url" data-field="photo" value="${escapeHtml(c.photo || '')}" placeholder="Lien photo (https://...) ou bouton Fichier →" class="flex-1 bg-[#0D1326] border border-white/10 rounded-lg px-2 py-1 text-[11px] text-slate-300 focus:outline-none focus:border-gala-gold" />
+            <label class="px-2 py-1 rounded-lg bg-white/10 hover:bg-gala-gold/20 border border-white/15 text-[10px] font-bold text-gala-champagne cursor-pointer shrink-0 flex items-center gap-1" title="Importer une photo depuis votre appareil">
+              <i data-lucide="upload" class="w-3 h-3 text-gala-gold"></i>
+              <span>Fichier</span>
+              <input type="file" accept="image/*" onchange="handleCandidatePhotoFileUpload(event, ${idx})" class="hidden" />
+            </label>
+          </div>
+        </div>
+      `).join('');
+      refreshIcons();
+    }
+
+    function handleCandidatePhotoFileUpload(event, idx) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      compressImageToDataUrl(file, 450, (dataUrl) => {
+        if (!dataUrl) {
+          showToast('Impossible de lire cette photo.');
+          return;
+        }
+        const row = document.querySelector(`[data-cand-row="${idx}"]`);
+        if (row) {
+          const photoInput = row.querySelector('[data-field="photo"]');
+          if (photoInput) photoInput.value = dataUrl;
+        }
+        if (state.candidates[idx]) {
+          state.candidates[idx].photo = dataUrl;
+        }
+        showToast('Portrait chargé ! Cliquez sur Sauvegarder.');
+      });
+    }
+
+    function clearAllCandidatePhotos() {
+      state.candidates.forEach(c => { c.photo = ''; });
+      saveState();
+      renderManagerCandidatesList();
+      render();
+      showToast('Toutes les photos ont été vidées.');
+    }
+
+    function addCandidateRowInManager() {
+      syncManagerRowsToTempArray();
+      state.candidates.push({
+        id: Date.now(),
+        region: 'Miss Nouvelle Région',
+        name: '',
+        age: '',
+        height: '',
+        photo: ''
+      });
+      renderManagerCandidatesList();
+    }
+
+    function removeCandidateRowInManager(idx) {
+      syncManagerRowsToTempArray();
+      state.candidates.splice(idx, 1);
+      renderManagerCandidatesList();
+    }
+
+    function syncManagerRowsToTempArray() {
+      const rows = document.querySelectorAll('[data-cand-row]');
+      if (!rows.length) return;
+      const updated = [];
+      rows.forEach((row, i) => {
+        const region = row.querySelector('[data-field="region"]').value.trim();
+        const name = row.querySelector('[data-field="name"]').value.trim();
+        const age = row.querySelector('[data-field="age"]').value.trim();
+        const height = row.querySelector('[data-field="height"]').value.trim();
+        const photo = row.querySelector('[data-field="photo"]').value.trim();
+        if (region) {
+          updated.push({
+            id: (state.candidates[i] && state.candidates[i].id) ? state.candidates[i].id : (i + 1),
+            region,
+            name,
+            age,
+            height,
+            photo
+          });
+        }
+      });
+      state.candidates = updated;
+    }
+
+    function saveCandidatesFromManager() {
+      syncManagerRowsToTempArray();
+      if (!state.candidates.length) {
+        showToast('Il faut au moins une candidate.');
+        return;
+      }
+      saveState();
+      closeModal('candidates-manager-modal');
+      render();
+      showToast(`Liste sauvegardée (${state.candidates.length} candidates) !`);
+    }
+
+    function restoreDefaultCandidates() {
+      state.candidates = JSON.parse(JSON.stringify(DEFAULT_CANDIDATES));
+      renderManagerCandidatesList();
+      showToast('Liste par défaut rechargée (cliquez sur Sauvegarder).');
+    }
+
+    function loadCurrentListInImporter() {
+      const lines = state.candidates.map(c =>
+        [c.region, c.name, c.age, c.height, c.photo].filter(Boolean).join(' - ')
+      );
+      document.getElementById('bulk-candidates-textarea').value = lines.join('\n');
+    }
+
+    function copyAiPromptHelper() {
+      const promptText = `Extrais la liste officielle des candidates Miss France depuis le texte ou le code HTML de la page web ci-dessous (y compris les URLs des photos officielles si présentes).
+Réponds UNIQUEMENT avec une ligne par candidate au format exact suivant (sans introduction, sans numérotation, sans puces, sans inclure "Miss France") :
+Miss Région - Prénom Nom - Âge - Taille - URL_Photo
+
+Exemple :
+Miss Alsace - Chiara Blazevic - 24 ans - 1,75 m - https://exemple.fr/alsace.jpg
+Miss Aquitaine - Solène Videau - 22 ans - 1,74 m - https://exemple.fr/aquitaine.jpg
+
+Voici le contenu de la page :
+`;
+      const tempInput = document.createElement('textarea');
+      tempInput.value = promptText;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast('Consigne IA copiée ! Collez-la avec le texte/HTML du site dans ChatGPT ou Gemini.');
+      } catch (e) {
+        showToast('Impossible de copier automatiquement.');
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    function extractPhotosFromWebHtml() {
+      const raw = document.getElementById('bulk-candidates-textarea').value.trim();
+      if (!raw) {
+        showToast('Collez d’abord le code HTML (Ctrl+U) de miss-france.fr/concours/candidates.');
+        return;
+      }
+
+      const parser = new DOMParser();
+      const doc = parser.parseFromString(raw, 'text/html');
+      const imgs = Array.from(doc.querySelectorAll('img'));
+
+      // 1) Détection dédiée au site officiel miss-france.fr : alt="Portrait de Prénom Nom — Région"
+      const officialParsed = [];
+      imgs.forEach((img, idx) => {
+        const alt = (img.getAttribute('alt') || '').trim();
+        let src = (
+          img.getAttribute('data-src') ||
+          img.getAttribute('data-lazy-src') ||
+          img.getAttribute('src') ||
+          ''
+        ).trim();
+        if (!src) return;
+        if (src.startsWith('/')) src = 'https://miss-france.fr' + src;
+
+        const matchOfficial = alt.match(/^Portrait\s+de\s+(.+?)\s*[—–-]\s*(.+)$/i);
+        if (matchOfficial && /^https?:\/\//i.test(src)) {
+          const fullName = matchOfficial[1].trim();
+          let regionRaw = matchOfficial[2].trim();
+          if (/saint-martin/i.test(regionRaw)) regionRaw = 'Saint-Martin et Saint-Barthélemy';
+          const region = /^miss\s+/i.test(regionRaw) ? regionRaw : `Miss ${regionRaw}`;
+          const defMatch = DEFAULT_CANDIDATES.find(d => normalizeRegionKey(d.region) === normalizeRegionKey(region));
+
+          officialParsed.push({
+            id: officialParsed.length + 1,
+            region,
+            name: fullName,
+            age: defMatch ? defMatch.age : '',
+            height: defMatch ? defMatch.height : '',
+            photo: src
+          });
+        }
+      });
+
+      if (officialParsed.length >= 10) {
+        state.candidates = officialParsed;
+        const resetScoresEl = document.getElementById('bulk-reset-scores');
+        if (resetScoresEl && resetScoresEl.checked) {
+          state.round = 'tour1';
+          state.scores = { tour1: {}, tour2: {}, tour3: {} };
+          state.qualifiers = { tour1: {}, tour2: {}, tour3: {} };
+          state.validated = { tour1: {}, tour2: {}, tour3: {} };
+          state.officialTvResults = { tour1: [], tour2: [], podium: [] };
+          state.top15Ids = [];
+          state.top5Ids = [];
+          state.podium = { missFrance: null, dauphine1: null, dauphine2: null, dauphine3: null, dauphine4: null };
+          state.reactions = {};
+          currentCardIndex = 0;
+        }
+        saveState();
+        renderManagerCandidatesList();
+        render();
+        showToast(`${officialParsed.length} candidates officielles et leurs portraits importés depuis miss-france.fr !`);
+        return;
+      }
+
+      // 2) Détection générique pour tout autre site web
+      const foundAssets = [];
+      imgs.forEach(img => {
+        let src = (
+          img.getAttribute('data-src') ||
+          img.getAttribute('data-lazy-src') ||
+          img.getAttribute('data-original') ||
+          img.getAttribute('src') ||
+          ''
+        ).trim();
+        if (src.startsWith('/')) src = 'https://miss-france.fr' + src;
+        if (!src || !/^https?:\/\//i.test(src)) return;
+        if (/logo|icon|sprite|avatar|placeholder|tracking|pixel|1x1/i.test(src)) return;
+
+        const parentText = (img.closest('figure, article, li, div, a')?.textContent || '').trim();
+        const contextStr = `${img.getAttribute('alt') || ''} ${img.getAttribute('title') || ''} ${src} ${parentText.slice(0, 180)}`;
+        foundAssets.push({ src, contextNorm: normalizeRegionKey(contextStr), rawContext: contextStr.toLowerCase() });
+      });
+
+      if (!foundAssets.length) {
+        const lines = raw.split(/\r?\n/);
+        lines.forEach(line => {
+          const urlMatch = line.match(/(https?:\/\/[^\s"'<>]+\.(?:jpg|jpeg|png|webp|avif)(?:\?[^\s"'<>]*)?)/i);
+          if (urlMatch) {
+            foundAssets.push({
+              src: urlMatch[1],
+              contextNorm: normalizeRegionKey(line),
+              rawContext: line.toLowerCase()
+            });
+          }
+        });
+      }
+
+      if (!foundAssets.length) {
+        showToast('Aucune image trouvée. Astuce : faites Ctrl+U sur miss-france.fr, Ctrl+A, Ctrl+C puis collez ici.');
+        return;
+      }
+
+      let matchedCount = 0;
+      state.candidates.forEach(c => {
+        const regionKey = normalizeRegionKey(c.region);
+        const nameParts = (c.name || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').split(/\s+/).filter(p => p.length >= 4);
+        const match = foundAssets.find(asset => {
+          if (regionKey && regionKey.length >= 4 && asset.contextNorm.includes(regionKey)) return true;
+          if (nameParts.length && nameParts.every(part => asset.contextNorm.includes(part))) return true;
+          return false;
+        });
+        if (match) {
+          c.photo = match.src;
+          matchedCount++;
+        }
+      });
+
+      if (matchedCount > 0) {
+        saveState();
+        renderManagerCandidatesList();
+        render();
+        showToast(`${matchedCount} photo(s) associée(s) automatiquement aux candidates !`);
+      } else {
+        showToast(`${foundAssets.length} image(s) détectée(s), mais aucun nom de région/candidate reconnu autour.`);
+      }
+    }
+
+    function applyBulkCandidatesImport() {
+      const raw = document.getElementById('bulk-candidates-textarea').value.trim();
+      if (!raw) {
+        showToast('Collez une liste de candidates avant d’importer.');
+        return;
+      }
+      const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      const parsed = [];
+
+      lines.forEach((line, idx) => {
+        const cleaned = line.replace(/^\d+[\.\)\-:\s]+/, '').trim();
+        const urlMatch = cleaned.match(/(https?:\/\/\S+|data:image\/\S+)/i);
+        const photo = urlMatch ? urlMatch[1].trim() : '';
+        const withoutUrl = photo ? cleaned.replace(photo, '').replace(/[\-\|;,\s]+$/, '').trim() : cleaned;
+        const parts = withoutUrl.split(/\s*(?:\s-\s|\||;|\t)\s*/).map(p => p.trim()).filter(Boolean);
+
+        if (!parts.length) return;
+        let region = parts[0];
+        if (!/^miss\s+/i.test(region)) region = 'Miss ' + region;
+        if (normalizeRegionKey(region) === 'france') return;
+
+        let name = '';
+        let age = '';
+        let height = '';
+        parts.slice(1).forEach(part => {
+          if (/\b\d{2}\s*ans\b/i.test(part) || /^\d{2}$/.test(part)) {
+            age = /\bans\b/i.test(part) ? part : `${part} ans`;
+          } else if (/1[,\.]\d{2}\s*m?/i.test(part)) {
+            height = /\bm\b/i.test(part) ? part : `${part} m`;
+          } else if (!name) {
+            name = part;
+          }
+        });
+
+        parsed.push({
+          id: idx + 1,
+          region,
+          name,
+          age,
+          height,
+          photo
+        });
+      });
+
+      if (!parsed.length) {
+        showToast('Aucune candidate valide détectée dans le texte.');
+        return;
+      }
+
+      state.candidates = parsed;
+      const resetScoresEl = document.getElementById('bulk-reset-scores');
+      if (resetScoresEl && resetScoresEl.checked) {
+        state.round = 'tour1';
+        state.scores = { tour1: {}, tour2: {}, tour3: {} };
+        state.qualifiers = { tour1: {}, tour2: {}, tour3: {} };
+        state.validated = { tour1: {}, tour2: {}, tour3: {} };
+        state.officialTvResults = { tour1: [], tour2: [], podium: [] };
+        state.top15Ids = [];
+        state.top5Ids = [];
+        state.podium = { missFrance: null, dauphine1: null, dauphine2: null, dauphine3: null, dauphine4: null };
+        state.reactions = {};
+        currentCardIndex = 0;
+      }
+
+      saveState();
+      renderManagerCandidatesList();
+      render();
+      showToast(`${parsed.length} candidates importées avec succès !`);
+    }
+
+    function downloadPromotionBackup() {
+      syncManagerRowsToTempArray();
+      const payload = {
+        editionTitle: state.editionTitle,
+        candidates: state.candidates,
+        exportedAt: new Date().toISOString()
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${(state.editionTitle || 'Miss-France').replace(/\s+/g, '-')}-Promotion.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Fichier de promotion téléchargé !');
+    }
+
+    function uploadPromotionBackup(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const data = JSON.parse(e.target.result);
+          if (data.candidates && Array.isArray(data.candidates)) {
+            state.candidates = sanitizeCandidates(data.candidates);
+            if (data.editionTitle) {
+              state.editionTitle = data.editionTitle;
+              const titleInput = document.getElementById('edition-title-input');
+              if (titleInput) titleInput.value = data.editionTitle;
+            }
+            saveState();
+            renderManagerCandidatesList();
+            render();
+            showToast(`Promotion chargée (${state.candidates.length} candidates) !`);
+          } else {
+            showToast('Format de fichier invalide.');
+          }
+        } catch (err) {
+          showToast('Impossible de lire le fichier JSON.');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function exportFullEveningBackup() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${(state.editionTitle || 'Miss-France').replace(/\s+/g, '-')}-Soiree-Complete.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Sauvegarde complète de la soirée téléchargée !');
+    }
+
+    function importFullEveningBackup(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (parsed && Array.isArray(parsed.candidates) && Array.isArray(parsed.voters)) {
+            state = {
+              ...state,
+              ...parsed,
+              candidates: sanitizeCandidates(parsed.candidates)
+            };
+            saveState();
+            closeModal('control-drawer');
+            render();
+            showToast('Soirée restaurée avec succès !');
+          } else {
+            showToast('Fichier de sauvegarde non reconnu.');
+          }
+        } catch (err) {
+          showToast('Erreur lors de la lecture de la sauvegarde.');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    // --- GESTION DES PROFILS JURÉS (AVATAR + BIO) ---
+    function getVoterProfile(voter) {
+      if (!state.voterProfiles) state.voterProfiles = {};
+      if (!state.voterProfiles[voter]) {
+        state.voterProfiles[voter] = { avatar: null, bio: 'Juré officiel' };
+      }
+      return state.voterProfiles[voter];
+    }
+
+    function renderAvatarHtml(voter, sizeClass = 'w-10 h-10', textClass = 'text-sm') {
+      const prof = getVoterProfile(voter);
+      const initial = (voter || '?').charAt(0).toUpperCase();
+      if (prof && prof.avatar) {
+        return `<div class="${sizeClass} rounded-full overflow-hidden border border-gala-gold/50 bg-[#0D1326] shrink-0"><img src="${prof.avatar}" alt="${escapeHtml(voter)}" class="w-full h-full object-cover" /></div>`;
+      }
+      return `<div class="${sizeClass} rounded-full gold-gradient-bg text-gala-bg font-serif font-extrabold ${textClass} flex items-center justify-center shrink-0 shadow">${escapeHtml(initial)}</div>`;
+    }
+
+    function compressImageToDataUrl(file, maxSize, callback) {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          let w = img.width;
+          let h = img.height;
+          if (w > maxSize || h > maxSize) {
+            if (w > h) {
+              h = Math.round((h * maxSize) / w);
+              w = maxSize;
+            } else {
+              w = Math.round((w * maxSize) / h);
+              h = maxSize;
+            }
+          }
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          callback(canvas.toDataURL('image/jpeg', 0.82));
+        };
+        img.onerror = () => callback(null);
+        img.src = e.target.result;
+      };
+      reader.onerror = () => callback(null);
+      reader.readAsDataURL(file);
+    }
+
+    function handleProfileImageUpload(event, targetMode) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      compressImageToDataUrl(file, 260, (dataUrl) => {
+        if (!dataUrl) {
+          showToast('Impossible de lire cette image.');
+          return;
+        }
+        if (targetMode === 'new') {
+          newProfileTempAvatar = dataUrl;
+          const prev = document.getElementById('welcome-new-photo-preview');
+          const icon = document.getElementById('welcome-new-photo-icon');
+          if (prev && icon) {
+            prev.src = dataUrl;
+            prev.classList.remove('hidden');
+            icon.classList.add('hidden');
+          }
+        } else if (targetMode === 'edit') {
+          editingProfileAvatar = dataUrl;
+          updateEditProfileModalPreview();
+        }
+      });
+    }
+
+    function openEditProfileModal(voter, event) {
+      if (event) event.stopPropagation();
+      editingProfileVoter = voter;
+      const prof = getVoterProfile(voter);
+      editingProfileAvatar = prof.avatar || null;
+      document.getElementById('edit-profile-name').textContent = voter;
+      document.getElementById('edit-profile-bio-input').value = prof.bio || '';
+      updateEditProfileModalPreview();
+      openModal('edit-profile-modal');
+    }
+
+    function updateEditProfileModalPreview() {
+      const preview = document.getElementById('edit-profile-photo-preview');
+      const initials = document.getElementById('edit-profile-initials');
+      const removeBtn = document.getElementById('edit-profile-remove-photo');
+      if (!preview || !initials) return;
+      if (editingProfileAvatar) {
+        preview.src = editingProfileAvatar;
+        preview.classList.remove('hidden');
+        initials.classList.add('hidden');
+        if (removeBtn) removeBtn.classList.remove('hidden');
+      } else {
+        preview.classList.add('hidden');
+        initials.textContent = (editingProfileVoter || '?').charAt(0).toUpperCase();
+        initials.classList.remove('hidden');
+        if (removeBtn) removeBtn.classList.add('hidden');
+      }
+    }
+
+    function removeEditingProfilePhoto() {
+      editingProfileAvatar = null;
+      updateEditProfileModalPreview();
+    }
+
+    function saveEditedProfile() {
+      if (!editingProfileVoter) return;
+      if (!state.voterProfiles) state.voterProfiles = {};
+      state.voterProfiles[editingProfileVoter] = {
+        avatar: editingProfileAvatar,
+        bio: document.getElementById('edit-profile-bio-input').value.trim()
+      };
+      saveState();
+      closeModal('edit-profile-modal');
+      renderWelcomeProfiles();
+      render();
+      showToast(`Profil de ${editingProfileVoter} mis à jour !`);
+    }
+
+    function renderWelcomeProfiles() {
+      const container = document.getElementById('welcome-profiles-list');
+      if (!container) return;
+      container.innerHTML = state.voters.map(v => {
+        const prof = getVoterProfile(v);
+        return `
+        <div onclick="selectProfileFromWelcome('${escapeHtml(v)}')" role="button" tabindex="0" class="p-3 rounded-2xl bg-[#060914] hover:bg-gala-gold/10 border border-white/10 hover:border-gala-gold/50 transition-all flex items-center justify-between gap-2 text-left group cursor-pointer">
+          <div class="flex items-center gap-2.5 min-w-0">
+            ${renderAvatarHtml(v, 'w-10 h-10', 'text-sm')}
+            <div class="min-w-0">
+              <div class="font-extrabold text-xs tracking-wide text-white group-hover:text-gala-gold truncate">${escapeHtml(v)}</div>
+              <div class="text-[10px] text-slate-400 truncate">${escapeHtml(prof.bio || 'Juré officiel')}</div>
+            </div>
+          </div>
+          <button type="button" onclick="openEditProfileModal('${escapeHtml(v)}', event)" title="Modifier photo et bio" class="p-1.5 rounded-xl bg-white/5 hover:bg-gala-gold hover:text-gala-bg text-slate-400 transition-colors shrink-0">
+            <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>`;
+      }).join('');
+      refreshIcons();
+    }
+
+    function openProfileScreen() {
+      renderWelcomeProfiles();
+      document.getElementById('welcome-screen').classList.remove('hidden');
+    }
+
+    function selectProfileFromWelcome(name) {
+      state.activeVoter = name;
+      saveState();
+      document.getElementById('welcome-screen').classList.add('hidden');
+      render();
+      showToast(`Bienvenue ${name} !`);
+    }
+
+    function createProfileFromWelcome() {
+      const input = document.getElementById('welcome-new-voter');
+      const bioInput = document.getElementById('welcome-new-bio');
+      const val = input.value.trim().toUpperCase();
+      if (!val) {
+        showToast('Entrez votre prénom.');
+        return;
+      }
+      if (!state.voters.includes(val)) {
+        state.voters.push(val);
+      }
+      if (!state.voterProfiles) state.voterProfiles = {};
+      const existingProf = getVoterProfile(val);
+      state.voterProfiles[val] = {
+        avatar: newProfileTempAvatar || existingProf.avatar || null,
+        bio: bioInput ? bioInput.value.trim() : existingProf.bio
+      };
+      state.activeVoter = val;
+      input.value = '';
+      if (bioInput) bioInput.value = '';
+      newProfileTempAvatar = null;
+      const prev = document.getElementById('welcome-new-photo-preview');
+      const icon = document.getElementById('welcome-new-photo-icon');
+      if (prev && icon) {
+        prev.classList.add('hidden');
+        icon.classList.remove('hidden');
+      }
+      saveState();
+      document.getElementById('welcome-screen').classList.add('hidden');
+      render();
+      showToast(`Profil ${val} prêt !`);
+    }
+
+    function forceAppUpdate() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        sessionStorage.setItem(STORAGE_KEY + '_backup', JSON.stringify(state));
+      } catch (e) {}
+      showToast(`Actualisation (v${APP_VERSION})...`);
+      setTimeout(() => {
+        const url = new URL(window.location.href);
+        url.searchParams.set('v', Date.now().toString());
+        window.location.replace(url.toString());
+      }, 350);
+    }
+
+    // --- RÉACTIONS EN DIRECT ---
+    function sendReaction(candidateId, type) {
+      const cand = getCandidateById(candidateId);
+      if (!cand) return;
+      if (!state.reactions) state.reactions = {};
+      if (!state.reactions[candidateId]) state.reactions[candidateId] = [];
+
+      const labels = {
+        coeur: { label: 'Coup de Cœur', icon: 'heart' },
+        canon: { label: 'Éblouissante', icon: 'sparkles' },
+        bof: { label: 'Bad Buzz', icon: 'thumbs-down' }
+      };
+      const meta = labels[type] || labels.coeur;
+
+      state.reactions[candidateId] = state.reactions[candidateId].filter(r => r.voter !== state.activeVoter);
+      state.reactions[candidateId].push({ voter: state.activeVoter, type, label: meta.label });
+
+      const eventObj = {
+        id: Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        voter: state.activeVoter,
+        candidateRegion: cand.region,
+        type,
+        label: meta.label
+      };
+      state.lastReaction = eventObj;
+      lastKnownReactionId = eventObj.id;
+
+      playSound(type === 'bof' ? 'buzzer' : 'ding');
+      showLiveReactionBanner(eventObj);
+      saveState();
+      render();
+    }
+
+    function showLiveReactionBanner(reaction) {
+      const banner = document.getElementById('live-reaction-banner');
+      if (!banner) return;
+      const iconName = reaction.type === 'bof' ? 'thumbs-down' : (reaction.type === 'canon' ? 'sparkles' : 'heart');
+      banner.innerHTML = `<i data-lucide="${iconName}" class="w-4 h-4 text-gala-gold shrink-0"></i><span><strong class="text-gala-gold">${escapeHtml(reaction.voter)}</strong> • ${escapeHtml(reaction.label)} : ${escapeHtml(reaction.candidateRegion)}</span>`;
+      banner.classList.remove('hidden');
+      refreshIcons();
+      clearTimeout(banner._timer);
+      banner._timer = setTimeout(() => banner.classList.add('hidden'), 3200);
+    }
+
+    // --- AUDIO & EFFETS ---
+    function playSound(type) {
+      if (!state.soundEnabled) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        if (type === 'star') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(587.33, now);
+          osc.frequency.exponentialRampToValueAtTime(880, now + 0.12);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+          osc.start(now);
+          osc.stop(now + 0.15);
+        } else if (type === 'ding') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(784, now);
+          osc.frequency.setValueAtTime(1046.5, now + 0.1);
+          gain.gain.setValueAtTime(0.1, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+          osc.start(now);
+          osc.stop(now + 0.36);
+        } else if (type === 'buzzer') {
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(140, now);
+          osc.frequency.linearRampToValueAtTime(95, now + 0.32);
+          gain.gain.setValueAtTime(0.09, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+          osc.start(now);
+          osc.stop(now + 0.36);
+        } else if (type === 'fanfare') {
+          const notes = [523.25, 659.25, 783.99, 1046.5];
+          notes.forEach((freq, i) => {
+            const o = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            o.connect(g);
+            g.connect(audioCtx.destination);
+            o.type = 'triangle';
+            o.frequency.setValueAtTime(freq, now + i * 0.12);
+            g.gain.setValueAtTime(0.11, now + i * 0.12);
+            g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.12 + 0.45);
+            o.start(now + i * 0.12);
+            o.stop(now + i * 0.12 + 0.46);
+          });
+        }
+      } catch (e) {}
+    }
+
+    function launchConfetti(big = false) {
+      if (typeof confetti !== 'function') return;
+      confetti({
+        particleCount: big ? 130 : 45,
+        spread: big ? 85 : 55,
+        colors: ['#D4AF37', '#F3E5AB', '#FFFFFF', '#AA8220'],
+        origin: { y: 0.65 }
+      });
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(el._timer);
+      el._timer = setTimeout(() => el.classList.add('hidden'), 3200);
+    }
+
+    function openModal(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+      refreshIcons();
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.add('hidden');
+      el.classList.remove('flex');
+    }
+
+    function applyTheme() {
+      const html = document.documentElement;
+      const body = document.body;
+      const header = document.getElementById('main-header');
+      const mobileNav = document.getElementById('mobile-nav');
+      const themeLabel = document.getElementById('theme-drawer-label');
+
+      if (state.darkMode) {
+        html.classList.add('dark');
+        body.classList.add('velvet-bg', 'text-slate-100');
+        body.classList.remove('light-velvet-bg', 'text-slate-900');
+        if (header) {
+          header.classList.add('bg-[#060914]/90', 'border-white/10');
+          header.classList.remove('bg-[#FAF8F5]/95', 'border-amber-900/15');
+        }
+        if (mobileNav) {
+          mobileNav.classList.add('bg-[#060914]/95', 'border-white/10');
+          mobileNav.classList.remove('bg-[#FAF8F5]/95', 'border-amber-900/15');
+        }
+        if (themeLabel) themeLabel.textContent = 'Mode Nuit Velours';
+      } else {
+        html.classList.remove('dark');
+        body.classList.remove('velvet-bg', 'text-slate-100');
+        body.classList.add('light-velvet-bg', 'text-slate-900');
+        if (header) {
+          header.classList.remove('bg-[#060914]/90', 'border-white/10');
+          header.classList.add('bg-[#FAF8F5]/95', 'border-amber-900/15');
+        }
+        if (mobileNav) {
+          mobileNav.classList.remove('bg-[#060914]/95', 'border-white/10');
+          mobileNav.classList.add('bg-[#FAF8F5]/95', 'border-amber-900/15');
+        }
+        if (themeLabel) themeLabel.textContent = 'Mode Lumière Ivoire';
+      }
+    }
+
+    function toggleTheme() {
+      state.darkMode = !state.darkMode;
+      applyTheme();
+      saveState();
+      render();
+    }
+
+    function toggleSound() {
+      state.soundEnabled = !state.soundEnabled;
+      updateSoundUI();
+      saveState();
+    }
+
+    function updateSoundUI() {
+      const label = document.getElementById('sound-drawer-label');
+      const icon = document.getElementById('sound-lucide-icon');
+      if (label) {
+        label.textContent = state.soundEnabled ? 'Sons TV : Activés' : 'Sons TV : Coupés';
+      }
+      if (icon) {
+        icon.setAttribute('data-lucide', state.soundEnabled ? 'volume-2' : 'volume-x');
+      }
+      refreshIcons();
+    }
+
+    // --- CALCULS DES SCORES (/10 AVEC DEMI-POINTS + RÉTROCOMPATIBILITÉ) ---
+    function getCandidateById(id) {
+      return state.candidates.find(c => c.id === id);
+    }
+
+    function getActiveCandidates() {
+      if (state.round === 'tour1') return state.candidates;
+      if (state.round === 'tour2') {
+        const list = state.top15Ids.map(getCandidateById).filter(Boolean);
+        return list.length ? list : state.candidates.slice(0, 15);
+      }
+      const list = state.top5Ids.map(getCandidateById).filter(Boolean);
+      return list.length ? list : state.candidates.slice(0, 5);
+    }
+
+    function getVoterRoundScore(roundKey, voter, candidateId) {
+      const rObj = state.scores[roundKey];
+      if (!rObj || !rObj[voter] || rObj[voter][candidateId] === undefined || rObj[voter][candidateId] === null) return null;
+      const entry = rObj[voter][candidateId];
+      if (typeof entry === 'number') return entry;
+      if (typeof entry === 'object') {
+        if (typeof entry.note === 'number') return entry.note;
+        const vals = Object.values(entry).map(v => Number(v) || 0);
+        const sum = vals.reduce((a, b) => a + b, 0);
+        return sum > 0 ? Math.min(10, Math.round((sum / 15) * 10 * 2) / 2) : null;
+      }
+      return null;
+    }
+
+    function hasVoterScoredCandidate(roundKey, voter, candidateId) {
+      return typeof getVoterRoundScore(roundKey, voter, candidateId) === 'number';
+    }
+
+    function getCandidateRoundAverage(roundKey, candidateId) {
+      const activeVoters = state.voters.filter(v => hasVoterScoredCandidate(roundKey, v, candidateId));
+      if (!activeVoters.length) return 0;
+      const total = activeVoters.reduce((acc, v) => acc + (getVoterRoundScore(roundKey, v, candidateId) || 0), 0);
+      return total / activeVoters.length;
+    }
+
+    function getCandidateCumulativeScore(candidateId) {
+      return (
+        getCandidateRoundAverage('tour1', candidateId) +
+        getCandidateRoundAverage('tour2', candidateId) +
+        getCandidateRoundAverage('tour3', candidateId)
+      );
+    }
+
+    function setRoundNote(candidateId, val) {
+      if (state.round === 'podium') return;
+      const rk = state.round;
+      const voter = state.activeVoter;
+      if (!state.scores[rk]) state.scores[rk] = {};
+      if (!state.scores[rk][voter]) state.scores[rk][voter] = {};
+
+      if (val === null || val === undefined) {
+        delete state.scores[rk][voter][candidateId];
+      } else {
+        const clamped = Math.max(0, Math.min(10, Number(val)));
+        state.scores[rk][voter][candidateId] = clamped;
+        playSound(clamped < 5 ? 'buzzer' : (clamped >= 8.5 ? 'ding' : 'star'));
+      }
+      saveState();
+      render();
+    }
+
+    function toggleHalfPoint(candidateId) {
+      if (state.round === 'podium') return;
+      const rk = state.round;
+      const voter = state.activeVoter;
+      const current = getVoterRoundScore(rk, voter, candidateId);
+      if (current === null) {
+        setRoundNote(candidateId, 5.5);
+        return;
+      }
+      if (current >= 10) return;
+      const hasHalf = Math.abs((current % 1) - 0.5) < 0.01;
+      const nextVal = hasHalf ? Math.floor(current) : Math.min(10, Math.floor(current) + 0.5);
+      setRoundNote(candidateId, nextVal);
+    }
+
+    function setActiveVoter(voter) {
+      state.activeVoter = voter;
+      saveState();
+      render();
+    }
+
+    function confirmAddVoter() {
+      const input = document.getElementById('new-voter-input');
+      const val = input.value.trim().toUpperCase();
+      if (!val) return;
+      if (!state.voters.includes(val)) {
+        state.voters.push(val);
+      }
+      if (!state.voterProfiles) state.voterProfiles = {};
+      if (!state.voterProfiles[val]) {
+        state.voterProfiles[val] = { avatar: null, bio: 'Juré invité' };
+      }
+      state.activeVoter = val;
+      input.value = '';
+      closeModal('voter-modal');
+      saveState();
+      render();
+      showToast(`${val} a rejoint le jury !`);
+    }
+
+    function removeVoter(voter, event) {
+      if (event) event.stopPropagation();
+      if (state.voters.length <= 1) return;
+      state.voters = state.voters.filter(v => v !== voter);
+      if (state.activeVoter === voter) {
+        state.activeVoter = state.voters[0];
+      }
+      saveState();
+      render();
+    }
+
+    // --- GESTION DES TOURS & PRONOSTICS DE QUALIFICATION / PODIUM ORDONNÉ ---
+    function setRound(newRound) {
+      if (newRound === 'tour2' && state.top15Ids.length === 0) {
+        const ranked = [...state.candidates].sort((a, b) => getCandidateRoundAverage('tour1', b.id) - getCandidateRoundAverage('tour1', a.id));
+        state.top15Ids = ranked.slice(0, 12).map(c => c.id);
+      }
+      if (newRound === 'tour3' && state.top5Ids.length === 0) {
+        const pool = getActiveCandidates();
+        const ranked = [...pool].sort((a, b) => getCandidateCumulativeScore(b.id) - getCandidateCumulativeScore(a.id));
+        state.top5Ids = ranked.slice(0, 5).map(c => c.id);
+      }
+      state.round = newRound;
+      currentCardIndex = 0;
+      if (newRound === 'podium') activeTab = 'podium';
+      saveState();
+      render();
+    }
+
+    function getQualifierTargetCount(roundKey = state.round) {
+      if (roundKey === 'tour1') return 12;
+      if (roundKey === 'tour2' || roundKey === 'tour3') return 5;
+      return 0;
+    }
+
+    function getVoterQualifiers(roundKey, voter) {
+      if (!state.qualifiers[roundKey]) state.qualifiers[roundKey] = {};
+      if (!Array.isArray(state.qualifiers[roundKey][voter])) state.qualifiers[roundKey][voter] = [];
+      const maxAllowed = getQualifierTargetCount(roundKey);
+      const uniqueClean = Array.from(new Set(state.qualifiers[roundKey][voter])).filter(id => Boolean(getCandidateById(id)));
+      if (maxAllowed > 0 && uniqueClean.length > maxAllowed) {
+        state.qualifiers[roundKey][voter] = uniqueClean.slice(0, maxAllowed);
+      } else {
+        state.qualifiers[roundKey][voter] = uniqueClean;
+      }
+      return state.qualifiers[roundKey][voter];
+    }
+
+    function toggleQualifier(candidateId) {
+      const rk = state.round;
+      if (rk !== 'tour1' && rk !== 'tour2' && rk !== 'tour3') return;
+      const voter = state.activeVoter;
+      if (state.validated[rk] && state.validated[rk][voter]) {
+        showToast('Pronostic déjà verrouillé ! Cliquez sur Déverrouiller pour le modifier.');
+        return;
+      }
+      const list = getVoterQualifiers(rk, voter);
+      const target = getQualifierTargetCount(rk);
+      const idx = list.indexOf(candidateId);
+      if (idx >= 0) {
+        list.splice(idx, 1);
+      } else {
+        if (list.length >= target) {
+          playSound('buzzer');
+          showToast(`Quota atteint (${target}/${target}) ! Décochez une candidate avant d'en ajouter une autre.`);
+          return;
+        }
+        list.push(candidateId);
+        playSound('star');
+      }
+      saveState();
+      render();
+    }
+
+    function moveQualifierOrder(candidateId, delta, event) {
+      if (event) event.stopPropagation();
+      const rk = state.round;
+      if (rk !== 'tour3') return;
+      const voter = state.activeVoter;
+      if (state.validated[rk] && state.validated[rk][voter]) {
+        showToast('Podium verrouillé ! Déverrouillez-le pour changer l’ordre.');
+        return;
+      }
+      const list = getVoterQualifiers(rk, voter);
+      const idx = list.indexOf(candidateId);
+      if (idx < 0) return;
+      const targetIdx = idx + delta;
+      if (targetIdx < 0 || targetIdx >= list.length) return;
+      const temp = list[idx];
+      list[idx] = list[targetIdx];
+      list[targetIdx] = temp;
+      playSound('star');
+      saveState();
+      render();
+    }
+
+    function autoSelectTopQualifiers() {
+      const rk = state.round;
+      const voter = state.activeVoter;
+      if (state.validated[rk] && state.validated[rk][voter]) {
+        showToast('Pronostic déjà verrouillé !');
+        return;
+      }
+      const target = getQualifierTargetCount();
+      const pool = getActiveCandidates();
+      const sorted = [...pool].sort((a, b) => {
+        const sa = getVoterRoundScore(rk, voter, a.id) ?? -1;
+        const sb = getVoterRoundScore(rk, voter, b.id) ?? -1;
+        if (sb !== sa) return sb - sa;
+        return getCandidateRoundAverage(rk, b.id) - getCandidateRoundAverage(rk, a.id);
+      });
+      state.qualifiers[rk][voter] = sorted.slice(0, target).map(c => c.id);
+      playSound('ding');
+      saveState();
+      render();
+      showToast(rk === 'tour3' ? 'Podium pré-rempli selon vos notes ! Ajustez l’ordre avec ↑ ↓' : `Top ${target} pré-rempli selon vos notes !`);
+    }
+
+    function openRecapModal() {
+      const rk = state.round;
+      const voter = state.activeVoter;
+      const list = getVoterQualifiers(rk, voter);
+      const target = getQualifierTargetCount(rk);
+      if (list.length !== target) {
+        showToast(`Vous devez sélectionner exactement ${target} candidates (${list.length}/${target}).`);
+        return;
+      }
+      const podiumLabels = ['👑 Miss France', '🥈 1ʳᵉ Dauphine', '🥉 2ᵉ Dauphine', '4. 3ᵉ Dauphine', '5. 4ᵉ Dauphine'];
+      document.getElementById('recap-title').textContent = rk === 'tour3'
+        ? `Mon Podium Ordonné — ${voter}`
+        : `Pronostics de ${voter} (${list.length}/${target})`;
+      document.getElementById('recap-subtitle').textContent = rk === 'tour1'
+        ? 'Mes 12 qualifiées pronostiquées pour le Top 12'
+        : (rk === 'tour2' ? 'Mes 5 finalistes pronostiquées pour le Top 5' : 'Mon ordre exact de Miss France à 4ᵉ Dauphine');
+      document.getElementById('recap-body').innerHTML = list.map((id, i) => {
+        const c = getCandidateById(id);
+        if (!c) return '';
+        const sc = getVoterRoundScore(rk, voter, id);
+        return `
+          <div class="flex items-center justify-between p-2.5 rounded-xl bg-[#060914] border border-white/10">
+            <div class="flex items-center gap-2.5">
+              <span class="px-2.5 py-1 rounded-full gold-gradient-bg text-gala-bg font-extrabold flex items-center justify-center text-[11px]">${rk === 'tour3' ? (podiumLabels[i] || `#${i + 1}`) : (i + 1)}</span>
+              <div>
+                <div class="font-bold text-white">${escapeHtml(c.region)}</div>
+                <div class="text-[11px] text-slate-400">${escapeHtml(c.name || '')}</div>
+              </div>
+            </div>
+            <span class="font-bold text-gala-gold">${sc !== null ? `${sc}/10` : '—'}</span>
+          </div>`;
+      }).join('');
+      openModal('recap-modal');
+    }
+
+    function showQualificationNotificationPopup(eventData, targetState = state) {
+      if (!eventData || !eventData.voter) return;
+      const rk = eventData.round || 'tour1';
+      const roundLabel = rk === 'tour1' ? 'le Top 12' : (rk === 'tour2' ? 'le Top 5' : 'son Podium Final ordonné');
+      const validatedCount = targetState.voters.filter(v => targetState.validated && targetState.validated[rk] && targetState.validated[rk][v]).length;
+      const totalVoters = targetState.voters.length;
+      const allReady = validatedCount === totalVoters && totalVoters > 0;
+
+      const avatarBox = document.getElementById('qual-popup-avatar');
+      const prof = (targetState.voterProfiles && targetState.voterProfiles[eventData.voter]) || {};
+      if (avatarBox) {
+        if (prof.avatar) {
+          avatarBox.innerHTML = `<img src="${prof.avatar}" alt="${escapeHtml(eventData.voter)}" class="w-full h-full object-cover rounded-full" />`;
+        } else {
+          avatarBox.innerHTML = `<span class="font-serif text-2xl font-extrabold text-gala-bg">${escapeHtml(eventData.voter.charAt(0))}</span>`;
+        }
+      }
+
+      document.getElementById('qual-popup-badge').textContent = allReady ? 'Tout le jury a validé !' : 'Pronostic Verrouillé';
+      document.getElementById('qual-popup-title').textContent = `${eventData.voter} a validé ses choix !`;
+      document.getElementById('qual-popup-desc').textContent = `Ses pronostics pour ${roundLabel} sont enregistrés dans le salon.`;
+      document.getElementById('qual-popup-progress').textContent = allReady
+        ? `🏆 Les ${totalVoters} membres du jury sont prêts pour l'annonce TV !`
+        : `Progression du jury : ${validatedCount} / ${totalVoters} juré(s) prêt(s)`;
+
+      playSound(allReady ? 'fanfare' : 'ding');
+      if (allReady) launchConfetti(true);
+      openModal('qualification-popup');
+    }
+
+    function confirmQualificationValidation() {
+      const rk = state.round;
+      const voter = state.activeVoter;
+      if (!state.validated[rk]) state.validated[rk] = {};
+      state.validated[rk][voter] = true;
+
+      const valEvent = {
+        id: Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        voter,
+        round: rk,
+        timestamp: Date.now()
+      };
+      state.lastValidationEvent = valEvent;
+      lastKnownValidationId = valEvent.id;
+
+      closeModal('recap-modal');
+      playSound('ding');
+      launchConfetti(false);
+      saveState();
+      render();
+      showQualificationNotificationPopup(valEvent, state);
+    }
+
+    function unlockQualificationValidation() {
+      const rk = state.round;
+      const voter = state.activeVoter;
+      if (state.validated[rk]) state.validated[rk][voter] = false;
+      saveState();
+      render();
+    }
+
+    // --- GESTION DES RÉSULTATS OFFICIELS TV (ADMIN) ---
+    function openOfficialTvResultsModal() {
+      const rk = state.round;
+      if (rk === 'tour1') {
+        tempTvSelectedIds = [...(state.officialTvResults.tour1 || state.top15Ids || [])].slice(0, 12);
+        document.getElementById('tv-results-title').textContent = 'Annonce TF1 : Top 12 Officiel';
+        document.getElementById('tv-results-subtitle').textContent = 'Cochez les 12 candidates appelées sur scène par Jean-Pierre Foucault';
+      } else if (rk === 'tour2') {
+        tempTvSelectedIds = [...(state.officialTvResults.tour2 || state.top5Ids || [])].slice(0, 5);
+        document.getElementById('tv-results-title').textContent = 'Annonce TF1 : Top 5 Finalistes';
+        document.getElementById('tv-results-subtitle').textContent = 'Cochez les 5 finalistes qualifiées pour le dernier tour';
+      } else {
+        tempTvSelectedIds = [...(state.officialTvResults.podium || [])];
+        document.getElementById('tv-results-title').textContent = 'Sacre Final Officiel TF1 (Dans l’ordre)';
+        document.getElementById('tv-results-subtitle').textContent = '1er clic = Miss France, 2e = 1ʳᵉ Dauphine, 3e = 2ᵉ Dauphine...';
+      }
+      renderTvResultsModalBody();
+      openModal('tv-results-modal');
+    }
+
+    function renderTvResultsModalBody() {
+      const rk = state.round;
+      const body = document.getElementById('tv-results-body');
+      const counter = document.getElementById('tv-results-counter');
+
+      if (rk === 'tour1' || rk === 'tour2') {
+        const target = rk === 'tour1' ? 12 : 5;
+        const pool = rk === 'tour1' ? state.candidates : getActiveCandidates();
+        counter.textContent = `${tempTvSelectedIds.length} / ${target} sélectionnée(s)`;
+
+        body.innerHTML = `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            ${pool.map(c => {
+              const checked = tempTvSelectedIds.includes(c.id);
+              const votersWhoPicked = state.voters.filter(v => (getVoterQualifiers(rk, v) || []).includes(c.id));
+              return `
+                <button type="button" onclick="toggleTvCandidateSelection(${c.id}, ${target})" class="p-2.5 rounded-xl border text-left flex items-center justify-between gap-2 transition-all ${checked ? 'border-gala-gold bg-gala-gold/15' : 'border-white/10 bg-[#060914] hover:border-white/25'}">
+                  <div class="min-w-0">
+                    <div class="font-bold text-xs truncate ${checked ? 'text-gala-gold' : 'text-white'}">${escapeHtml(c.region)}</div>
+                    <div class="text-[10px] text-slate-400 truncate">${escapeHtml(c.name || '')} ${votersWhoPicked.length ? `• Prono: ${votersWhoPicked.join(', ')}` : ''}</div>
+                  </div>
+                  <div class="w-5 h-5 rounded-full flex items-center justify-center shrink-0 ${checked ? 'gold-gradient-bg text-gala-bg font-black' : 'border border-white/25'}">
+                    ${checked ? '✓' : ''}
+                  </div>
+                </button>`;
+            }).join('')}
+          </div>`;
+      } else {
+        const pool = getActiveCandidates();
+        const target = Math.min(5, pool.length);
+        const rankLabels = ['Miss France', '1ʳᵉ Dauphine', '2ᵉ Dauphine', '3ᵉ Dauphine', '4ᵉ Dauphine'];
+        counter.textContent = `${tempTvSelectedIds.length} / ${target} classée(s) dans l'ordre`;
+
+        body.innerHTML = `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            ${pool.map(c => {
+              const pos = tempTvSelectedIds.indexOf(c.id);
+              const checked = pos !== -1;
+              return `
+                <button type="button" onclick="toggleTvCandidateSelection(${c.id}, ${target})" class="p-3 rounded-xl border text-left flex items-center justify-between gap-2 transition-all ${checked ? 'border-gala-gold bg-gala-gold/15' : 'border-white/10 bg-[#060914] hover:border-white/25'}">
+                  <div class="min-w-0">
+                    <div class="font-bold text-xs truncate ${checked ? 'text-gala-gold' : 'text-white'}">
+                      ${checked ? `<span class="text-emerald-400 mr-1">[${rankLabels[pos]}]</span>` : ''}${escapeHtml(c.region)}
+                    </div>
+                    <div class="text-[10px] text-slate-400 truncate">${escapeHtml(c.name || '')}</div>
+                  </div>
+                  <div class="w-6 h-6 rounded-full flex items-center justify-center shrink-0 text-xs ${checked ? 'gold-gradient-bg text-gala-bg font-black' : 'border border-white/25 text-slate-400'}">
+                    ${checked ? (pos + 1) : '+'}
+                  </div>
+                </button>`;
+            }).join('')}
+          </div>`;
+      }
+    }
+
+    function toggleTvCandidateSelection(id, max) {
+      const idx = tempTvSelectedIds.indexOf(id);
+      if (idx >= 0) {
+        tempTvSelectedIds.splice(idx, 1);
+      } else {
+        if (tempTvSelectedIds.length >= max) {
+          showToast(`Maximum ${max} candidates.`);
+          return;
+        }
+        tempTvSelectedIds.push(id);
+        playSound('star');
+      }
+      renderTvResultsModalBody();
+    }
+
+    function confirmOfficialTvResults() {
+      const rk = state.round;
+      if (rk === 'tour1') {
+        if (tempTvSelectedIds.length !== 12) {
+          showToast(`Sélectionnez exactement 12 candidates (${tempTvSelectedIds.length}/12).`);
+          return;
+        }
+        state.officialTvResults.tour1 = [...tempTvSelectedIds];
+        state.top15Ids = [...tempTvSelectedIds];
+        state.lastAnnouncement = { id: Date.now(), type: 'top15' };
+        lastKnownAnnouncementId = state.lastAnnouncement.id;
+        closeModal('tv-results-modal');
+        playSound('fanfare');
+        launchConfetti(true);
+        openJuryAwardsModal('tour1');
+        state.round = 'tour2';
+        currentCardIndex = 0;
+        saveState();
+        render();
+      } else if (rk === 'tour2') {
+        if (tempTvSelectedIds.length !== 5) {
+          showToast(`Sélectionnez exactement 5 finalistes (${tempTvSelectedIds.length}/5).`);
+          return;
+        }
+        state.officialTvResults.tour2 = [...tempTvSelectedIds];
+        state.top5Ids = [...tempTvSelectedIds];
+        state.lastAnnouncement = { id: Date.now(), type: 'top5' };
+        lastKnownAnnouncementId = state.lastAnnouncement.id;
+        closeModal('tv-results-modal');
+        playSound('fanfare');
+        launchConfetti(true);
+        openJuryAwardsModal('tour2');
+        state.round = 'tour3';
+        currentCardIndex = 0;
+        saveState();
+        render();
+      } else {
+        if (!tempTvSelectedIds.length) {
+          showToast('Sélectionnez au moins Miss France dans l’ordre.');
+          return;
+        }
+        state.officialTvResults.podium = [...tempTvSelectedIds];
+        state.podium = {
+          missFrance: tempTvSelectedIds[0] || null,
+          dauphine1: tempTvSelectedIds[1] || null,
+          dauphine2: tempTvSelectedIds[2] || null,
+          dauphine3: tempTvSelectedIds[3] || null,
+          dauphine4: tempTvSelectedIds[4] || null
+        };
+        state.round = 'podium';
+        activeTab = 'podium';
+        state.lastAnnouncement = { id: Date.now(), type: 'podium' };
+        lastKnownAnnouncementId = state.lastAnnouncement.id;
+        closeModal('tv-results-modal');
+        playSound('fanfare');
+        launchConfetti(true);
+        openJuryAwardsModal('tour3');
+        saveState();
+        render();
+      }
+    }
+
+    // --- CALCUL DES POINTS & BILAN HUMORISTIQUE DU JURY ---
+    function computeTourForecastStats(rk) {
+      const officialIds = rk === 'tour3'
+        ? (state.officialTvResults.podium || [])
+        : (state.officialTvResults[rk] || (rk === 'tour1' ? state.top15Ids : state.top5Ids));
+      if (!officialIds || !officialIds.length) return null;
+
+      const results = state.voters.map(voter => {
+        const picks = getVoterQualifiers(rk, voter);
+        if (rk === 'tour3') {
+          let exactCount = 0;
+          let foundMissFrance = false;
+          let totalPoints = 0;
+
+          picks.forEach((id, idx) => {
+            if (officialIds[idx] === id) {
+              exactCount += 1;
+              if (idx === 0) {
+                foundMissFrance = true;
+                totalPoints += 5;
+              } else {
+                totalPoints += 3;
+              }
+            } else if (officialIds.includes(id)) {
+              totalPoints += 1;
+            }
+          });
+
+          return {
+            voter,
+            isTour3: true,
+            hitsCount: exactCount,
+            exactCount,
+            errorsCount: Math.max(0, officialIds.length - exactCount),
+            foundMissFrance,
+            totalPoints,
+            hitIds: picks.filter((id, idx) => officialIds[idx] === id),
+            missIds: picks.filter((id, idx) => officialIds[idx] !== id)
+          };
+        }
+
+        const hits = picks.filter(id => officialIds.includes(id));
+        const misses = picks.filter(id => !officialIds.includes(id));
+        return {
+          voter,
+          isTour3: false,
+          hitsCount: hits.length,
+          exactCount: hits.length,
+          errorsCount: misses.length,
+          foundMissFrance: false,
+          totalPoints: hits.length * 2,
+          hitIds: hits,
+          missIds: misses
+        };
+      });
+
+      return { officialIds, results };
+    }
+
+    function openJuryAwardsModal(roundJustFinished) {
+      const rk = roundJustFinished || (state.round === 'tour2' ? 'tour1' : (state.round === 'podium' ? 'tour3' : 'tour2'));
+      const isFinalRecap = rk === 'tour3' || state.round === 'podium';
+      const completedTours = ['tour1', 'tour2', 'tour3'].filter(t => computeTourForecastStats(t) !== null);
+
+      const forecast = computeTourForecastStats(rk);
+      const target = rk === 'tour1' ? 12 : 5;
+
+      const voterStats = state.voters.map(v => {
+        const tourStat = forecast ? forecast.results.find(r => r.voter === v) : null;
+        const notes = state.candidates
+          .map(c => getVoterRoundScore(rk, v, c.id))
+          .filter(sc => typeof sc === 'number');
+        const avgGiven = notes.length ? (notes.reduce((a, b) => a + b, 0) / notes.length) : 0;
+
+        return {
+          voter: v,
+          hits: tourStat ? tourStat.hitsCount : 0,
+          totalPoints: tourStat ? tourStat.totalPoints : 0,
+          foundMissFrance: tourStat ? tourStat.foundMissFrance : false,
+          hitIds: tourStat ? tourStat.hitIds : [],
+          missIds: tourStat ? tourStat.missIds : [],
+          avgGiven
+        };
+      }).sort((a, b) => b.totalPoints - a.totalPoints || b.hits - a.hits);
+
+      const bestProno = voterStats[0];
+      const worstProno = voterStats[voterStats.length - 1];
+      const sortedByGenerosity = [...voterStats].filter(s => s.avgGiven > 0).sort((a, b) => b.avgGiven - a.avgGiven);
+      const mostGenerous = sortedByGenerosity[0];
+      const mostSevere = sortedByGenerosity[sortedByGenerosity.length - 1];
+
+      document.getElementById('jury-awards-title').textContent = isFinalRecap
+        ? 'Grand Bilan de la Soirée & Champion'
+        : (rk === 'tour1' ? 'Verdict Top 12 : Qui a eu le nez creux ?' : 'Verdict Top 5 : Les Finalistes !');
+      document.getElementById('jury-awards-subtitle').textContent = isFinalRecap
+        ? 'Cumul des points sur l’ensemble des 3 tours'
+        : `Comparaison de vos pronostics avec les ${target} élues sur TF1`;
+
+      let html = '';
+
+      if (isFinalRecap && completedTours.length > 0) {
+        const tourNames = { tour1: 'Tour 1 (Top 12)', tour2: 'Tour 2 (Top 5)', tour3: 'Finale (Podium ordonné)' };
+        const globalTotals = state.voters.map(v => {
+          let sumPts = 0;
+          let sumHits = 0;
+          completedTours.forEach(t => {
+            const st = computeTourForecastStats(t);
+            const found = st && st.results.find(x => x.voter === v);
+            if (found) {
+              sumPts += found.totalPoints;
+              sumHits += found.hitsCount;
+            }
+          });
+          return { voter: v, sumPts, sumHits };
+        }).sort((a, b) => b.sumPts - a.sumPts || b.sumHits - a.sumHits);
+
+        const champion = globalTotals[0];
+        html += `
+          <div class="p-4 rounded-2xl bg-gradient-to-br from-gala-gold/25 via-[#060914] to-amber-900/30 border-2 border-gala-gold space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-0.5 rounded-full gold-gradient-bg text-gala-bg font-extrabold text-[10px] uppercase tracking-wider">👑 Grand Champion du Salon</span>
+              <span class="font-mono font-extrabold text-gala-gold text-sm">${champion.sumPts} pts</span>
+            </div>
+            <div class="font-serif text-2xl font-bold text-white">${escapeHtml(champion.voter)}</div>
+            <div class="pt-2 border-t border-white/10 space-y-1">
+              <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Meilleur pronostiqueur par tour :</div>
+              ${completedTours.map(t => {
+                const st = computeTourForecastStats(t);
+                const best = [...st.results].sort((a, b) => b.totalPoints - a.totalPoints || b.hitsCount - a.hitsCount)[0];
+                const lbl = t === 'tour3' ? `${best.exactCount}/5 places exactes • ${best.totalPoints} pts` : `${best.hitsCount}/${st.officialIds.length} • ${best.totalPoints} pts`;
+                return `<div class="flex items-center justify-between text-xs">
+                  <span class="text-slate-300">${tourNames[t]} :</span>
+                  <span class="font-bold text-gala-champagne">${escapeHtml(best.voter)} <span class="text-gala-gold font-mono">(${lbl})</span></span>
+                </div>`;
+              }).join('')}
+            </div>
+            <div class="pt-2 border-t border-white/10 space-y-1">
+              <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Classement Général Pronostics :</div>
+              ${globalTotals.map((g, i) => `
+                <div class="flex items-center justify-between text-xs">
+                  <span class="font-bold ${i === 0 ? 'text-gala-gold' : 'text-white'}">${i === 0 ? '🥇 ' : i === 1 ? '🥈 ' : i === 2 ? '🥉 ' : `#${i + 1} `}${escapeHtml(g.voter)}</span>
+                  <span class="font-mono font-bold text-gala-champagne">${g.sumPts} pts</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      html += `
+        <div class="p-3.5 rounded-2xl bg-gala-gold/10 border border-gala-gold/30 space-y-2">
+          <div class="text-[11px] font-extrabold uppercase tracking-wider text-gala-gold">Médailles Humoristiques du Tour</div>
+          ${bestProno ? `<div class="flex items-center justify-between text-xs"><span>🔮 <strong>Madame Irma</strong> (Meilleur pronostic)</span><span class="font-extrabold text-emerald-400">${escapeHtml(bestProno.voter)} (${bestProno.hits}/${target} • ${bestProno.totalPoints} pts)</span></div>` : ''}
+          ${worstProno && voterStats.length > 1 ? `<div class="flex items-center justify-between text-xs"><span>🙈 <strong>Dans le Brouillard</strong> (L'œil de lynx... ou pas)</span><span class="font-extrabold text-rose-400">${escapeHtml(worstProno.voter)} (${worstProno.hits}/${target})</span></div>` : ''}
+          ${mostGenerous ? `<div class="flex items-center justify-between text-xs"><span>💖 <strong>Cœur d'Artichaut</strong> (Note la plus haute)</span><span class="font-extrabold text-gala-champagne">${escapeHtml(mostGenerous.voter)} (${mostGenerous.avgGiven.toFixed(1)}/10)</span></div>` : ''}
+          ${mostSevere && sortedByGenerosity.length > 1 ? `<div class="flex items-center justify-between text-xs"><span>🧊 <strong>Juge Impitoyable</strong> (Le plus sévère)</span><span class="font-extrabold text-sky-300">${escapeHtml(mostSevere.voter)} (${mostSevere.avgGiven.toFixed(1)}/10)</span></div>` : ''}
+        </div>
+      `;
+
+      html += voterStats.map((st, idx) => `
+        <div class="p-3.5 rounded-2xl bg-[#060914] border border-white/10 space-y-2">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="w-6 h-6 rounded-full ${idx === 0 ? 'gold-gradient-bg text-gala-bg' : 'bg-white/10 text-white'} font-extrabold flex items-center justify-center text-[11px]">${idx + 1}</span>
+              <span class="font-bold text-sm text-white">${escapeHtml(st.voter)} ${st.foundMissFrance ? '<span class="text-[10px] text-gala-gold ml-1">👑 Miss France trouvée</span>' : ''}</span>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 font-extrabold text-xs">${st.hits}/${target} • ${st.totalPoints} pts</span>
+          </div>
+          ${st.hitIds.length ? `<div class="text-[11px] text-emerald-400">✓ ${rk === 'tour3' ? 'Places exactes' : 'Bien vu'} : ${st.hitIds.map(id => escapeHtml(getCandidateById(id)?.region || '')).join(', ')}</div>` : '<div class="text-[11px] text-slate-400">Aucune correspondance exacte sur ce tour.</div>'}
+          ${st.missIds.length ? `<div class="text-[11px] text-rose-400/80">✗ ${rk === 'tour3' ? 'Décalées' : 'Éliminées'} : ${st.missIds.map(id => escapeHtml(getCandidateById(id)?.region || '')).join(', ')}</div>` : ''}
+        </div>
+      `).join('');
+
+      document.getElementById('jury-awards-body').innerHTML = html;
+      openModal('jury-awards-modal');
+    }
+
+    function executeFullReset() {
+      const clearGuests = document.getElementById('reset-clear-guests').checked;
+      state.round = 'tour1';
+      state.scores = { tour1: {}, tour2: {}, tour3: {} };
+      state.qualifiers = { tour1: {}, tour2: {}, tour3: {} };
+      state.validated = { tour1: {}, tour2: {}, tour3: {} };
+      state.officialTvResults = { tour1: [], tour2: [], podium: [] };
+      state.top15Ids = [];
+      state.top5Ids = [];
+      state.podium = { missFrance: null, dauphine1: null, dauphine2: null, dauphine3: null, dauphine4: null };
+      state.reactions = {};
+      state.lastReaction = null;
+      state.lastAnnouncement = null;
+      state.lastValidationEvent = null;
+      if (clearGuests) {
+        state.voters = [state.activeVoter];
+      }
+      currentCardIndex = 0;
+      activeTab = 'vote';
+      saveState();
+      closeModal('reset-modal');
+      render();
+      showToast('Nouvelle soirée prête !');
+    }
+
+    function runFullElectionSimulation() {
+      const activeVoter = state.activeVoter || 'CEDRIC';
+      const simVoters = Array.from(new Set([activeVoter, 'LEANE', 'ALICE', 'MAMIE']));
+      state.voters = simVoters;
+      state.round = 'tour1';
+      state.scores = { tour1: {}, tour2: {}, tour3: {} };
+      state.qualifiers = { tour1: {}, tour2: {}, tour3: {} };
+      state.validated = { tour1: {}, tour2: {}, tour3: {} };
+      state.reactions = {};
+
+      simVoters.forEach((v, vIdx) => {
+        state.scores.tour1[v] = {};
+        state.candidates.forEach((c, cIdx) => {
+          const raw = 5.5 + ((cIdx * 7 + vIdx * 3) % 5) + (vIdx === 1 ? -1 : 0);
+          state.scores.tour1[v][c.id] = Math.max(2, Math.min(10, Math.round(raw * 2) / 2));
+        });
+        const sortedT1 = [...state.candidates].sort((a, b) => (getVoterRoundScore('tour1', v, b.id) || 0) - (getVoterRoundScore('tour1', v, a.id) || 0));
+        state.qualifiers.tour1[v] = sortedT1.slice(0, 12).map(c => c.id);
+        state.validated.tour1[v] = true;
+      });
+
+      const rankedT1 = [...state.candidates].sort((a, b) => getCandidateRoundAverage('tour1', b.id) - getCandidateRoundAverage('tour1', a.id));
+      state.top15Ids = rankedT1.slice(0, 12).map(c => c.id);
+      state.officialTvResults.tour1 = [...state.top15Ids];
+
+      simVoters.forEach((v, vIdx) => {
+        state.scores.tour2[v] = {};
+        state.top15Ids.forEach((id, idx) => {
+          const prev = getVoterRoundScore('tour1', v, id) || 7;
+          state.scores.tour2[v][id] = Math.min(10, prev + ((idx + vIdx) % 2 === 0 ? 0.5 : 0));
+        });
+        const sortedT2 = [...state.top15Ids].sort((a, b) => (getVoterRoundScore('tour2', v, b) || 0) - (getVoterRoundScore('tour2', v, a) || 0));
+        state.qualifiers.tour2[v] = sortedT2.slice(0, 5);
+        state.validated.tour2[v] = true;
+      });
+
+      const rankedT2 = [...state.top15Ids].sort((a, b) => getCandidateCumulativeScore(b) - getCandidateCumulativeScore(a));
+      state.top5Ids = rankedT2.slice(0, 5);
+      state.officialTvResults.tour2 = [...state.top5Ids];
+
+      simVoters.forEach((v, vIdx) => {
+        state.scores.tour3[v] = {};
+        state.top5Ids.forEach((id, idx) => {
+          const prev = getVoterRoundScore('tour2', v, id) || 8;
+          state.scores.tour3[v][id] = Math.min(10, prev + (idx === vIdx ? 0.5 : 0));
+        });
+        const sortedT3 = [...state.top5Ids].sort((a, b) => (getVoterRoundScore('tour3', v, b) || 0) - (getVoterRoundScore('tour3', v, a) || 0));
+        state.qualifiers.tour3[v] = sortedT3;
+        state.validated.tour3[v] = true;
+      });
+
+      const finalFive = [...state.top5Ids].sort((a, b) => getCandidateCumulativeScore(b) - getCandidateCumulativeScore(a));
+      state.podium = {
+        missFrance: finalFive[0] || null,
+        dauphine1: finalFive[1] || null,
+        dauphine2: finalFive[2] || null,
+        dauphine3: finalFive[3] || null,
+        dauphine4: finalFive[4] || null
+      };
+      state.officialTvResults.podium = [...finalFive];
+      state.round = 'podium';
+      activeTab = 'podium';
+
+      saveState();
+      render();
+      playSound('fanfare');
+      launchConfetti(true);
+      showToast('Simulation complète générée ! Découvrez le Podium et le Bilan PDF.');
+    }
+
+    // --- PARTAGE PDF SOUVENIR DE LA SOIRÉE ---
+    function sharePalmaresPDF() {
+      if (!window.jspdf || !window.jspdf.jsPDF) {
+        showToast('Générateur PDF indisponible.');
+        return;
+      }
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+
+      doc.setFillColor(6, 9, 20);
+      doc.rect(0, 0, 210, 42, 'F');
+      doc.setTextColor(212, 175, 55);
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(22);
+      doc.text(state.editionTitle || 'MISS FRANCE 2027', 105, 19, { align: 'center' });
+      doc.setTextColor(243, 229, 171);
+      doc.setFontSize(11);
+      doc.text('PALMARÈS OFFICIEL DU JURY FAMILIAL', 105, 29, { align: 'center' });
+
+      let y = 54;
+      doc.setTextColor(20, 20, 30);
+      doc.setFontSize(14);
+      doc.text('Le Podium Sacré', 15, y);
+      y += 8;
+
+      const rankedAll = [...state.candidates].sort((a, b) => getCandidateCumulativeScore(b.id) - getCandidateCumulativeScore(a.id));
+      const podiumTitles = ['Miss France', '1ère Dauphine', '2ème Dauphine', '3ème Dauphine', '4ème Dauphine'];
+      const podiumIds = [
+        state.podium.missFrance || (rankedAll[0] && rankedAll[0].id),
+        state.podium.dauphine1 || (rankedAll[1] && rankedAll[1].id),
+        state.podium.dauphine2 || (rankedAll[2] && rankedAll[2].id),
+        state.podium.dauphine3 || (rankedAll[3] && rankedAll[3].id),
+        state.podium.dauphine4 || (rankedAll[4] && rankedAll[4].id)
+      ];
+
+      podiumIds.forEach((id, idx) => {
+        const c = getCandidateById(id);
+        if (!c) return;
+        doc.setFont('helvetica', idx === 0 ? 'bold' : 'normal');
+        doc.setFontSize(11);
+        const sc = getCandidateCumulativeScore(c.id).toFixed(1);
+        doc.text(`${podiumTitles[idx]} : ${c.region}${c.name ? ' (' + c.name + ')' : ''} — ${sc} pts`, 18, y);
+        y += 7;
+      });
+
+      y += 6;
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(14);
+      doc.text('Classement Général des Pronostiqueurs (Jury)', 15, y);
+      y += 8;
+
+      const t1Stats = computeTourForecastStats('tour1');
+      const t2Stats = computeTourForecastStats('tour2');
+      const t3Stats = computeTourForecastStats('tour3');
+
+      state.voters.forEach(v => {
+        const s1 = t1Stats && t1Stats.results.find(r => r.voter === v);
+        const s2 = t2Stats && t2Stats.results.find(r => r.voter === v);
+        const s3 = t3Stats && t3Stats.results.find(r => r.voter === v);
+        const totalPts = (s1 ? s1.totalPoints : 0) + (s2 ? s2.totalPoints : 0) + (s3 ? s3.totalPoints : 0);
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(11);
+        doc.text(`• ${v} : ${totalPts} pts (Top 12 : ${s1 ? s1.hitsCount : 0}/12 | Top 5 : ${s2 ? s2.hitsCount : 0}/5 | Finale : ${s3 ? s3.exactCount : 0}/5)`, 18, y);
+        y += 7;
+      });
+
+      doc.setFontSize(9);
+      doc.setTextColor(120, 120, 130);
+      doc.text(`Généré le ${new Date().toLocaleDateString('fr-FR')} • Soirée Miss France en Famille`, 105, 285, { align: 'center' });
+
+      const filename = `${(state.editionTitle || 'Miss-France').replace(/\s+/g, '-')}-Palmares.pdf`;
+      const pdfBlob = doc.output('blob');
+      const pdfFile = new File([pdfBlob], filename, { type: 'application/pdf' });
+
+      if (navigator.canShare && navigator.canShare({ files: [pdfFile] })) {
+        navigator.share({
+          title: `Palmarès ${state.editionTitle}`,
+          text: `Voici le palmarès officiel de notre jury pour ${state.editionTitle} !`,
+          files: [pdfFile]
+        }).catch(() => {});
+      } else {
+        doc.save(filename);
+        showToast('Bilan PDF téléchargé ! Prêt à être envoyé sur WhatsApp ou par mail.');
+      }
+    }
+
+    // --- UTILITAIRES VISUELS ---
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+
+    function openPhotoLightbox(candidateId, event) {
+      if (event) event.stopPropagation();
+      const cand = getCandidateById(candidateId);
+      if (!cand) return;
+      lightboxCurrentCandidateId = candidateId;
+      updatePhotoLightboxContent();
+      openModal('photo-lightbox-modal');
+    }
+
+    function updatePhotoLightboxContent() {
+      const cand = getCandidateById(lightboxCurrentCandidateId);
+      if (!cand) return;
+      const img = document.getElementById('lightbox-photo-img');
+      const fallback = document.getElementById('lightbox-photo-fallback');
+      const initialsEl = document.getElementById('lightbox-photo-initials');
+      const regionEl = document.getElementById('lightbox-photo-region');
+      const detailsEl = document.getElementById('lightbox-photo-details');
+
+      const initials = (cand.region.replace(/^Miss\s+/i, '').slice(0, 2) || 'MF').toUpperCase();
+      if (initialsEl) initialsEl.textContent = initials;
+
+      if (cand.photo) {
+        if (img) {
+          img.src = cand.photo;
+          img.classList.remove('hidden');
+          img.onerror = () => {
+            img.classList.add('hidden');
+            if (fallback) { fallback.classList.remove('hidden'); fallback.classList.add('flex'); }
+          };
+        }
+        if (fallback) {
+          fallback.classList.add('hidden');
+          fallback.classList.remove('flex');
+        }
+      } else {
+        if (img) img.classList.add('hidden');
+        if (fallback) {
+          fallback.classList.remove('hidden');
+          fallback.classList.add('flex');
+        }
+      }
+
+      if (regionEl) regionEl.textContent = cand.region;
+      if (detailsEl) {
+        detailsEl.textContent = [cand.name, cand.age, cand.height].filter(Boolean).join(' • ') || 'Candidate officielle';
+      }
+    }
+
+    function navigatePhotoLightbox(delta, event) {
+      if (event) event.stopPropagation();
+      const pool = getActiveCandidates();
+      if (!pool.length) return;
+      const idx = pool.findIndex(c => c.id === lightboxCurrentCandidateId);
+      const nextIdx = idx >= 0 ? (idx + delta + pool.length) % pool.length : 0;
+      lightboxCurrentCandidateId = pool[nextIdx].id;
+      updatePhotoLightboxContent();
+    }
+
+    function renderCandidatePortrait(c, sizeClass = 'w-14 h-14', textClass = 'text-base', enableZoom = false) {
+      const initials = (c.region.replace(/^Miss\s+/i, '').slice(0, 2) || 'MF').toUpperCase();
+      const zoomAttr = enableZoom ? `onclick="openPhotoLightbox(${c.id}, event)" title="Voir la fiche en plein écran"` : '';
+      const zoomCursor = enableZoom ? 'cursor-zoom-in group/photo' : '';
+
+      if (c.photo) {
+        return `
+          <div ${zoomAttr} class="${sizeClass} rounded-2xl overflow-hidden border border-gala-gold/40 bg-[#060914] shrink-0 relative flex items-center justify-center ${zoomCursor}">
+            <img src="${escapeHtml(c.photo)}" alt="${escapeHtml(c.region)}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" class="w-full h-full object-cover object-top transition-transform duration-300 group-hover/photo:scale-105" />
+            <div style="display:none" class="w-full h-full items-center justify-center font-serif font-extrabold ${textClass} text-gala-gold bg-gradient-to-br from-[#141C38] to-[#060914]">${escapeHtml(initials)}</div>
+            ${enableZoom ? `<span class="absolute bottom-1.5 right-1.5 w-6 h-6 rounded-full bg-black/65 border border-white/20 text-gala-champagne flex items-center justify-center opacity-85 group-hover/photo:opacity-100 pointer-events-none"><i data-lucide="maximize-2" class="w-3 h-3"></i></span>` : ''}
+          </div>`;
+      }
+      return `
+        <div ${zoomAttr} class="${sizeClass} rounded-2xl border border-gala-gold/30 bg-gradient-to-br from-[#141C38] to-[#060914] flex items-center justify-center font-serif font-extrabold ${textClass} text-gala-gold shrink-0 relative ${zoomCursor}">
+          ${escapeHtml(initials)}
+          ${enableZoom ? `<span class="absolute bottom-1 right-1 w-5 h-5 rounded-full bg-black/50 border border-white/15 text-gala-champagne/80 flex items-center justify-center opacity-75 group-hover/photo:opacity-100 pointer-events-none"><i data-lucide="maximize-2" class="w-2.5 h-2.5"></i></span>` : ''}
+        </div>`;
+    }
+
+    function renderStars(candidateId, criterionKey, currentVal, max = 5) {
+      let html = '<div class="flex items-center gap-1">';
+      for (let i = 1; i <= max; i++) {
+        const active = i <= currentVal;
+        html += `
+          <button type="button" onclick="setCriterionScore(${candidateId}, '${criterionKey}', ${i})"
+            class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center transition-all active:scale-90 ${active ? 'gold-gradient-bg text-gala-bg shadow-md shadow-amber-500/20' : 'bg-white/5 hover:bg-white/10 text-slate-500 border border-white/10'}">
+            <i data-lucide="star" class="w-4 h-4 ${active ? 'fill-current stroke-[2.2]' : 'stroke-[1.8]'}"></i>
+          </button>`;
+      }
+      html += '</div>';
+      return html;
+    }
+
+    // --- RENDU PRINCIPAL ---
+    function render() {
+      const dark = state.darkMode;
+      const editionTitle = state.editionTitle || 'Miss France 2027';
+      document.getElementById('header-edition-title').textContent = editionTitle;
+      const welcomeTitleEl = document.getElementById('welcome-edition-title');
+      if (welcomeTitleEl) welcomeTitleEl.textContent = editionTitle;
+
+      const roundNames = {
+        tour1: `Tour 1 • ${state.candidates.length} Candidates`,
+        tour2: 'Tour 2 • Top 12',
+        tour3: 'Tour 3 • Top 5',
+        podium: 'Podium Final'
+      };
+      document.getElementById('header-round-label').textContent = roundNames[state.round];
+      document.getElementById('round-select').value = state.round;
+      document.getElementById('header-active-voter').textContent = state.activeVoter;
+
+      const headerAvatarEl = document.getElementById('header-active-avatar');
+      if (headerAvatarEl) {
+        const prof = getVoterProfile(state.activeVoter);
+        if (prof && prof.avatar) {
+          headerAvatarEl.innerHTML = `<img src="${prof.avatar}" alt="${escapeHtml(state.activeVoter)}" class="w-full h-full object-cover" />`;
+        } else {
+          headerAvatarEl.innerHTML = `<span class="font-serif text-xs font-extrabold text-gala-gold">${escapeHtml((state.activeVoter || '?').charAt(0))}</span>`;
+        }
+      }
+
+      // Indicateur visuel des 4 étapes de l'élection (Stepper)
+      const stepperEl = document.getElementById('round-stepper-bar');
+      if (stepperEl) {
+        const steps = [
+          { id: 'tour1', short: '1. Les 31 Miss', full: 'Tour 1 (31)' },
+          { id: 'tour2', short: '2. Top 12', full: 'Tour 2 (Top 12)' },
+          { id: 'tour3', short: '3. Top 5', full: 'Tour 3 (Top 5)' },
+          { id: 'podium', short: '4. Sacre', full: 'Podium Final' }
+        ];
+        const currentStepIdx = steps.findIndex(s => s.id === state.round);
+        stepperEl.innerHTML = `
+          <div class="grid grid-cols-4 gap-1.5 p-1.5 rounded-2xl ${dark ? 'bg-[#0D1326] border border-white/10' : 'bg-white border border-amber-900/15'} shadow-sm">
+            ${steps.map((s, idx) => {
+              const isCurrent = s.id === state.round;
+              const isDone = idx < currentStepIdx;
+              let cls = 'text-slate-400 hover:text-white';
+              if (isCurrent) cls = 'gold-gradient-bg text-gala-bg font-extrabold shadow-md';
+              else if (isDone) cls = dark ? 'bg-emerald-500/15 text-emerald-300 font-bold border border-emerald-500/25' : 'bg-emerald-50 text-emerald-700 font-bold border border-emerald-200';
+              return `
+                <button type="button" onclick="setRound('${s.id}')" class="py-2 px-1.5 rounded-xl text-[10px] sm:text-xs tracking-tight text-center truncate transition-all flex items-center justify-center gap-1 ${cls}">
+                  ${isDone ? '<span class="text-[10px]">✓</span>' : ''}
+                  <span class="truncate">${s.short}</span>
+                </button>`;
+            }).join('')}
+          </div>`;
+      }
+
+      // Bouton direct Créateur de Salon / Admin pour valider les qualifiées TV du tour en cours
+      const adminBarEl = document.getElementById('admin-quick-action-bar');
+      if (adminBarEl) {
+        const rk = state.round;
+        const validatedCount = state.voters.filter(v => state.validated[rk] && state.validated[rk][v]).length;
+        const allReady = validatedCount === state.voters.length && state.voters.length > 0;
+        const adminCtaLabel = rk === 'tour1'
+          ? 'Valider les 12 qualifiées TV (Passer au Top 12)'
+          : (rk === 'tour2'
+            ? 'Valider les 5 finalistes TV (Passer au Top 5)'
+            : (rk === 'tour3'
+              ? 'Valider le Podium Final TV (Sacre)'
+              : 'Modifier le Podium Officiel TV'));
+        const roleBadge = isRoomCreator ? 'Créateur du salon' : 'Régie TV';
+
+        adminBarEl.innerHTML = `
+          <div class="p-3 rounded-2xl border ${allReady ? 'border-emerald-500/50 bg-emerald-950/35' : (dark ? 'bg-[#0D1326] border-gala-gold/35' : 'bg-white border-amber-900/20')} flex flex-wrap items-center justify-between gap-2.5 shadow-sm">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div class="w-8 h-8 rounded-xl gold-gradient-bg text-gala-bg flex items-center justify-center shrink-0">
+                <i data-lucide="tv" class="w-4 h-4 stroke-[2.2]"></i>
+              </div>
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <span class="text-[10px] font-extrabold uppercase tracking-wider text-gala-gold">${roleBadge}</span>
+                  ${rk !== 'podium' ? `<span class="text-[10px] px-2 py-0.5 rounded-full ${allReady ? 'bg-emerald-500/20 text-emerald-300' : 'bg-white/10 text-slate-300'} font-bold">Votes prêts : ${validatedCount}/${state.voters.length}</span>` : ''}
+                </div>
+                <div class="text-xs font-semibold ${dark ? 'text-slate-200' : 'text-slate-800'} truncate">Annonce officielle TF1 en direct</div>
+              </div>
+            </div>
+            <button type="button" onclick="openOfficialTvResultsModal()" class="w-full sm:w-auto px-4 py-2.5 rounded-xl gold-gradient-bg text-gala-bg font-extrabold text-xs flex items-center justify-center gap-1.5 shadow-md hover:opacity-95 transition-all">
+              <i data-lucide="award" class="w-4 h-4 stroke-[2.2]"></i>
+              <span>${adminCtaLabel}</span>
+            </button>
+          </div>`;
+      }
+
+      // Barre des membres du jury
+      const votersBar = document.getElementById('voters-bar');
+      if (votersBar) {
+        votersBar.innerHTML = state.voters.map(v => {
+          const isActive = v === state.activeVoter;
+          const isVal = state.validated[state.round] && state.validated[state.round][v];
+          return `
+            <button type="button" onclick="setActiveVoter('${escapeHtml(v)}')"
+              class="pl-1.5 pr-2.5 py-1 rounded-full text-[11px] font-bold flex items-center gap-1.5 shrink-0 transition-all border ${isActive ? 'gold-gradient-bg text-gala-bg border-transparent shadow-sm' : (dark ? 'bg-white/5 border-white/10 text-slate-300 hover:bg-white/10' : 'bg-white border-amber-900/15 text-slate-700')}">
+              ${renderAvatarHtml(v, 'w-5 h-5', 'text-[10px]')}
+              <span>${escapeHtml(v)}</span>
+              ${isVal ? '<span class="text-emerald-400 font-black">✓</span>' : ''}
+              ${state.voters.length > 1 && !isActive ? `<span onclick="removeVoter('${escapeHtml(v)}', event)" class="ml-0.5 text-slate-400 hover:text-rose-400 px-0.5">×</span>` : ''}
+            </button>`;
+        }).join('');
+      }
+
+      // Navigation onglets (Desktop & Mobile)
+      const rkCurrent = state.round;
+      const targetCount = getQualifierTargetCount(rkCurrent);
+      const tabs = [
+        { id: 'vote', label: 'Noter', icon: 'star' },
+        { id: 'grid', label: 'Les Miss', icon: 'layout-grid' },
+        { id: 'qualifiers', label: rkCurrent === 'tour3' ? 'Podium Top 5' : (rkCurrent === 'podium' ? 'Bilan Pronos' : `Prono Top ${targetCount}`), icon: 'check-square' },
+        { id: 'ranking', label: 'Classement', icon: 'bar-chart-2' },
+        { id: 'podium', label: 'Sacre', icon: 'crown' }
+      ];
+
+      const desktopTabsEl = document.getElementById('desktop-tabs');
+      if (desktopTabsEl) {
+        desktopTabsEl.innerHTML = tabs.map(t => `
+          <button type="button" onclick="activeTab='${t.id}'; render();"
+            class="px-4 py-2 rounded-full text-xs font-bold flex items-center gap-1.5 transition-all ${activeTab === t.id ? 'gold-gradient-bg text-gala-bg shadow' : 'text-slate-400 hover:text-white'}">
+            <i data-lucide="${t.icon}" class="w-3.5 h-3.5"></i>
+            <span>${t.label}</span>
+          </button>`).join('');
+      }
+
+      const mobileTabsEl = document.getElementById('mobile-tabs');
+      if (mobileTabsEl) {
+        mobileTabsEl.innerHTML = tabs.map(t => `
+          <button type="button" onclick="activeTab='${t.id}'; render();"
+            class="flex-1 py-1.5 px-1 rounded-2xl flex flex-col items-center justify-center gap-0.5 transition-all ${activeTab === t.id ? 'text-gala-gold font-extrabold bg-gala-gold/10' : 'text-slate-400 font-semibold'}">
+            <i data-lucide="${t.icon}" class="w-4 h-4"></i>
+            <span class="text-[10px] truncate max-w-full">${t.label}</span>
+          </button>`).join('');
+      }
+
+      // Zone de contenu principale selon l'onglet actif
+      const appContent = document.getElementById('app-content');
+      if (appContent) {
+        if (activeTab === 'grid') appContent.innerHTML = renderGridView();
+        else if (activeTab === 'qualifiers') appContent.innerHTML = renderQualifiersView();
+        else if (activeTab === 'ranking') appContent.innerHTML = renderRankingView();
+        else if (activeTab === 'podium' || state.round === 'podium') appContent.innerHTML = renderPodiumView();
+        else appContent.innerHTML = renderVoteView();
+      }
+      refreshIcons();
+    }
+
+    function renderVoteView() {
+      const dark = state.darkMode;
+      const cardBg = dark ? 'bg-[#0D1326] border-white/10 shadow-xl' : 'bg-white border-amber-900/15 shadow-md';
+      const pool = getActiveCandidates();
+      if (currentCardIndex >= pool.length) currentCardIndex = 0;
+      if (currentCardIndex < 0) currentCardIndex = pool.length - 1;
+      const cand = pool[currentCardIndex];
+      const rk = state.round;
+      const voter = state.activeVoter;
+      const myScore = getVoterRoundScore(rk, voter, cand.id);
+      const t1Score = rk !== 'tour1' ? getVoterRoundScore('tour1', voter, cand.id) : null;
+      const groupAvg = getCandidateRoundAverage(rk, cand.id);
+      const myQualList = getVoterQualifiers(rk, voter);
+      const isQualified = myQualList.includes(cand.id);
+      const pickPos = myQualList.indexOf(cand.id);
+      const podiumShort = ['Miss France', '1ʳᵉ Dauph.', '2ᵉ Dauph.', '3ᵉ Dauph.', '4ᵉ Dauph.'];
+      const candReactions = (state.reactions && state.reactions[cand.id]) || [];
+      const hasHalf = typeof myScore === 'number' && Math.abs((myScore % 1) - 0.5) < 0.01;
+      const qualTarget = getQualifierTargetCount(rk);
+      const isQuotaReached = myQualList.length >= qualTarget;
+      const isLockedVote = state.validated[rk] && state.validated[rk][voter];
+
+      return `
+        <div class="max-w-xl w-full mx-auto space-y-3">
+          <!-- Barre de progression + Sélecteur direct -->
+          <div class="flex items-center justify-between gap-2 text-xs">
+            <select onchange="currentCardIndex=Number(this.value); render();" class="${dark ? 'bg-[#0D1326] border-white/15 text-white' : 'bg-white border-amber-900/20 text-slate-900'} border rounded-xl px-3 py-2 font-bold text-xs flex-1 truncate">
+              ${pool.map((c, idx) => {
+                const sc = getVoterRoundScore(rk, voter, c.id);
+                return `<option value="${idx}" ${idx === currentCardIndex ? 'selected' : ''}>${idx + 1}. ${escapeHtml(c.region)} ${sc !== null ? `(${sc}/10)` : ''}</option>`;
+              }).join('')}
+            </select>
+            <span class="px-3 py-2 rounded-xl bg-gala-gold/15 border border-gala-gold/30 text-gala-gold font-extrabold shrink-0">
+              ${currentCardIndex + 1} / ${pool.length}
+            </span>
+          </div>
+
+          <!-- Carte Candidate -->
+          <div class="${cardBg} border rounded-3xl p-5 sm:p-6 space-y-4 relative overflow-hidden">
+            <div class="flex items-start justify-between gap-4">
+              <div class="flex items-start gap-3.5 min-w-0 flex-1">
+                ${renderCandidatePortrait(cand, 'w-20 h-24 sm:w-24 sm:h-28', 'text-xl', true)}
+                <div class="min-w-0 flex-1 pt-0.5">
+                  <div class="text-[10px] font-extrabold uppercase tracking-[0.2em] text-gala-gold mb-1">Candidate N°${cand.id}</div>
+                  <h2 class="font-serif text-xl sm:text-2xl font-bold leading-snug break-words">${escapeHtml(cand.region)}</h2>
+                  <p class="text-xs sm:text-sm ${dark ? 'text-slate-300' : 'text-slate-600'} font-medium mt-1 leading-snug">
+                    ${escapeHtml(cand.name || '')} ${cand.age ? `• ${escapeHtml(cand.age)}` : ''} ${cand.height ? `• ${escapeHtml(cand.height)}` : ''}
+                  </p>
+                </div>
+              </div>
+              <div class="text-right shrink-0">
+                <div class="text-2xl sm:text-3xl font-serif font-extrabold gold-gradient-text">${myScore !== null ? myScore : '—'}<span class="text-xs text-slate-400 font-sans">/10</span></div>
+                <div class="text-[10px] text-slate-400 font-semibold">Moy. jury : ${groupAvg > 0 ? groupAvg.toFixed(1) : '—'}</div>
+              </div>
+            </div>
+
+            ${t1Score !== null ? `
+              <div class="px-3.5 py-2 rounded-2xl bg-gala-gold/10 border border-gala-gold/25 text-xs flex items-center justify-between">
+                <span class="font-medium text-gala-champagne">Note Tour 1 : <strong>${t1Score}/10</strong></span>
+                ${myScore === null ? `<button type="button" onclick="setRoundNote(${cand.id}, ${t1Score})" class="px-2.5 py-1 rounded-full gold-gradient-bg text-gala-bg font-bold text-[10px]">Reprendre</button>` : ''}
+              </div>` : ''}
+
+            <!-- Réactions rapides en direct -->
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5">
+                <button type="button" onclick="sendReaction(${cand.id}, 'coeur')" class="px-2.5 py-1.5 rounded-full bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-300 text-[11px] font-bold flex items-center gap-1 transition-all">
+                  <i data-lucide="heart" class="w-3 h-3"></i> Coup de Cœur
+                </button>
+                <button type="button" onclick="sendReaction(${cand.id}, 'canon')" class="px-2.5 py-1.5 rounded-full bg-gala-gold/15 hover:bg-gala-gold/25 border border-gala-gold/30 text-gala-gold text-[11px] font-bold flex items-center gap-1 transition-all">
+                  <i data-lucide="sparkles" class="w-3 h-3"></i> Éblouissante
+                </button>
+                <button type="button" onclick="sendReaction(${cand.id}, 'bof')" class="px-2.5 py-1.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-slate-400 text-[11px] font-bold flex items-center gap-1 transition-all">
+                  <i data-lucide="thumbs-down" class="w-3 h-3"></i> Bad Buzz
+                </button>
+              </div>
+              ${candReactions.length ? `<div class="text-[10px] text-gala-champagne font-semibold">${candReactions.map(r => `${escapeHtml(r.voter)}: ${escapeHtml(r.label)}`).join(' • ')}</div>` : ''}
+            </div>
+
+            <!-- Barème /10 avec demi-point -->
+            <div class="p-4 rounded-2xl ${dark ? 'bg-[#060914] border-white/10' : 'bg-slate-50 border-slate-200'} border space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Note de ${escapeHtml(voter)} (/10)</span>
+                <div class="flex items-center gap-2">
+                  <button type="button" onclick="toggleHalfPoint(${cand.id})" class="px-2.5 py-1 rounded-lg text-[11px] font-bold border transition-all ${hasHalf ? 'gold-gradient-bg text-gala-bg border-transparent shadow-sm' : 'bg-white/5 border-white/15 text-gala-champagne hover:bg-white/10'}">
+                    + 0,5 pt
+                  </button>
+                  ${myScore !== null ? `<button type="button" onclick="setRoundNote(${cand.id}, null)" class="text-[11px] text-slate-400 hover:text-rose-400 underline">Effacer</button>` : ''}
+                </div>
+              </div>
+              <div class="grid grid-cols-6 gap-1.5">
+                ${[0,1,2,3,4,5].map(n => {
+                  const active = myScore === n || myScore === n + 0.5;
+                  return `<button type="button" onclick="setRoundNote(${cand.id}, ${n})" class="h-10 sm:h-11 rounded-xl font-bold text-sm transition-all active:scale-95 ${active ? 'gold-gradient-bg text-gala-bg shadow-md' : dark ? 'bg-white/5 text-slate-200 hover:bg-white/10 border border-white/5' : 'bg-white text-slate-800 border border-slate-200 hover:bg-slate-100'}">${n}</button>`;
+                }).join('')}
+              </div>
+              <div class="grid grid-cols-5 gap-1.5">
+                ${[6,7,8,9,10].map(n => {
+                  const active = myScore === n || myScore === n + 0.5;
+                  return `<button type="button" onclick="setRoundNote(${cand.id}, ${n})" class="h-10 sm:h-11 rounded-xl font-bold text-sm transition-all active:scale-95 ${active ? 'gold-gradient-bg text-gala-bg shadow-md' : dark ? 'bg-white/5 text-slate-200 hover:bg-white/10 border border-white/5' : 'bg-white text-slate-800 border border-slate-200 hover:bg-slate-100'}">${n}</button>`;
+                }).join('')}
+              </div>
+            </div>
+
+            <!-- Notes des autres membres du jury -->
+            <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mr-1">Jury :</span>
+              ${state.voters.map(v => {
+                const s = getVoterRoundScore(rk, v, cand.id);
+                const isMe = v === voter;
+                return `<span class="px-2.5 py-0.5 rounded-full font-mono ${isMe ? 'bg-gala-gold/20 text-gala-champagne border border-gala-gold/40 font-bold' : s !== null ? 'bg-white/10 text-slate-200' : 'bg-white/5 text-slate-500'}">
+                  ${escapeHtml(v)} : <strong>${s !== null ? s : '—'}</strong>
+                </span>`;
+              }).join('')}
+            </div>
+
+            <!-- Bouton Pronostic Qualification / Podium -->
+            <div class="pt-1">
+              <button type="button" onclick="toggleQualifier(${cand.id})" ${(!isQualified && (isQuotaReached || isLockedVote)) ? 'disabled' : ''}
+                class="w-full py-3 rounded-2xl font-bold text-xs flex items-center justify-center gap-2 border transition-all ${isQualified ? 'bg-emerald-500/20 border-emerald-500/50 text-emerald-300' : (isQuotaReached || isLockedVote) ? 'bg-white/[0.02] border-white/5 text-slate-600 cursor-not-allowed' : 'bg-white/5 border-white/10 text-slate-300 hover:bg-white/10'}">
+                <i data-lucide="${isQualified ? 'check-circle-2' : (isQuotaReached || isLockedVote ? 'lock' : 'circle')}" class="w-4 h-4"></i>
+                <span>${isQualified
+                  ? (rk === 'tour3' ? `Dans mon Podium (${podiumShort[pickPos] || `#${pickPos + 1}`}) • ${myQualList.length}/${qualTarget}` : `Dans mon pronostic ${rk === 'tour1' ? 'Top 12' : 'Top 5'} (${myQualList.length}/${qualTarget})`)
+                  : isLockedVote
+                    ? 'Pronostic verrouillé'
+                    : isQuotaReached
+                      ? `Quota complet (${qualTarget}/${qualTarget}) — Retirez une Miss pour modifier`
+                      : (rk === 'tour3' ? `Ajouter à mon Podium Top 5 (${myQualList.length}/${qualTarget})` : `Ajouter à mon pronostic ${rk === 'tour1' ? 'Top 12' : 'Top 5'} (${myQualList.length}/${qualTarget})`)}</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Navigation Précédente / Suivante -->
+          <div class="grid grid-cols-2 gap-3">
+            <button type="button" onclick="currentCardIndex--; render();" class="py-3.5 rounded-2xl ${dark ? 'bg-[#0D1326] border-white/10 text-white' : 'bg-white border-amber-900/20 text-slate-900'} border font-bold text-xs flex items-center justify-center gap-2 hover:border-gala-gold/40">
+              <i data-lucide="chevron-left" class="w-4 h-4"></i> Précédente
+            </button>
+            <button type="button" onclick="currentCardIndex++; render();" class="py-3.5 rounded-2xl gold-gradient-bg text-gala-bg font-extrabold text-xs flex items-center justify-center gap-2 shadow-lg shadow-amber-500/15">
+              Suivante <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>`;
+    }
+
+    // --- VUE 2 : GRILLE ---
+    function renderGridView() {
+      const dark = state.darkMode;
+      const pool = getActiveCandidates();
+      const rk = state.round === 'podium' ? 'tour3' : state.round;
+      const voter = state.activeVoter;
+
+      const filtered = pool.filter(c => {
+        const matchSearch = !searchQuery || c.region.toLowerCase().includes(searchQuery.toLowerCase()) || (c.name || '').toLowerCase().includes(searchQuery.toLowerCase());
+        const matchUnvoted = !filterUnvotedOnly || !hasVoterScoredCandidate(rk, voter, c.id);
+        return matchSearch && matchUnvoted;
+      });
+
+      return `
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="relative flex-1 min-w-[200px]">
+              <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+              <input type="text" value="${escapeHtml(searchQuery)}" oninput="searchQuery=this.value; render();" placeholder="Rechercher une région ou un prénom..."
+                class="w-full pl-10 pr-4 py-2.5 rounded-2xl ${dark ? 'bg-[#0D1326] border-white/10 text-white' : 'bg-white border-amber-900/20 text-slate-900'} border text-xs focus:outline-none focus:border-gala-gold" />
+            </div>
+            <button type="button" onclick="filterUnvotedOnly=!filterUnvotedOnly; render();"
+              class="px-4 py-2.5 rounded-2xl text-xs font-bold border transition-all ${filterUnvotedOnly ? 'gold-gradient-bg text-gala-bg border-transparent' : (dark ? 'bg-[#0D1326] border-white/10 text-slate-300' : 'bg-white border-amber-900/20 text-slate-700')}">
+              Non notées uniquement
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            ${filtered.map(c => {
+              const mySc = getVoterRoundScore(rk, voter, c.id);
+              const avgSc = getCandidateRoundAverage(rk, c.id);
+              const idxInPool = pool.findIndex(item => item.id === c.id);
+              return `
+                <div onclick="currentCardIndex=${idxInPool >= 0 ? idxInPool : 0}; activeTab='vote'; render();"
+                  class="p-4 rounded-2xl border cursor-pointer transition-all hover:border-gala-gold/50 flex items-center justify-between gap-3 ${dark ? 'bg-[#0D1326] border-white/10' : 'bg-white border-amber-900/15 shadow-sm'}">
+                  <div class="flex items-center gap-3 min-w-0 flex-1">
+                    ${renderCandidatePortrait(c, 'w-12 h-14', 'text-sm', true)}
+                    <div class="min-w-0 flex-1">
+                      <div class="font-serif font-bold text-sm leading-snug break-words">${escapeHtml(c.region)}</div>
+                      <div class="text-xs text-slate-400 truncate mt-0.5">${escapeHtml(c.name || 'Candidate')}</div>
+                    </div>
+                  </div>
+                  <div class="text-right shrink-0">
+                    <div class="text-base font-extrabold ${mySc !== null ? 'text-gala-gold' : 'text-slate-500'}">${mySc !== null ? `${mySc}/10` : '—/10'}</div>
+                    <div class="text-[10px] text-slate-400">Moy: ${avgSc > 0 ? avgSc.toFixed(1) : '—'}</div>
+                  </div>
+                </div>`;
+            }).join('')}
+          </div>
+        </div>`;
+    }
+
+    // --- VUE 3 : PRONOSTICS DE QUALIFICATION & PODIUM ORDONNÉ ---
+    function renderQualifiersView() {
+      const dark = state.darkMode;
+      if (state.round === 'podium') {
+        const t1Stats = computeTourForecastStats('tour1');
+        const t2Stats = computeTourForecastStats('tour2');
+        const t3Stats = computeTourForecastStats('tour3');
+        return `
+          <div class="max-w-xl mx-auto space-y-4">
+            <div class="p-6 rounded-3xl border ${dark ? 'bg-[#0D1326] border-white/10' : 'bg-white border-amber-900/15'} text-center space-y-3">
+              <i data-lucide="award" class="w-10 h-10 text-gala-gold mx-auto"></i>
+              <h3 class="font-serif text-xl font-bold">Bilan des Pronostics du Jury</h3>
+              <p class="text-xs text-slate-400">Score cumulé de chaque membre face aux annonces officielles TF1 :</p>
+              <div class="space-y-2 pt-2 text-left">
+                ${state.voters.map(v => {
+                  const s1 = t1Stats && t1Stats.results.find(r => r.voter === v);
+                  const s2 = t2Stats && t2Stats.results.find(r => r.voter === v);
+                  const s3 = t3Stats && t3Stats.results.find(r => r.voter === v);
+                  const totalPts = (s1 ? s1.totalPoints : 0) + (s2 ? s2.totalPoints : 0) + (s3 ? s3.totalPoints : 0);
+                  return `
+                    <div class="p-3 rounded-2xl bg-white/5 border border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs">
+                      <span class="font-bold">${escapeHtml(v)}</span>
+                      <span class="text-gala-gold font-extrabold">Top 12 : ${s1 ? s1.hitsCount : 0}/12 • Top 5 : ${s2 ? s2.hitsCount : 0}/5 • Finale : ${s3 ? s3.exactCount : 0}/5 (${totalPts} pts)</span>
+                    </div>`;
+                }).join('')}
+              </div>
+              <button type="button" onclick="openJuryAwardsModal('tour3')" class="px-5 py-2.5 rounded-xl gold-gradient-bg text-gala-bg font-extrabold text-xs">Voir le Grand Bilan & Champion</button>
+            </div>
+          </div>`;
+      }
+
+      const rk = state.round;
+      const voter = state.activeVoter;
+      const target = getQualifierTargetCount();
+      const selected = getVoterQualifiers(rk, voter);
+      const isLocked = state.validated[rk] && state.validated[rk][voter];
+      const isTour3 = rk === 'tour3';
+      const podiumTitles = ['👑 Miss France', '🥈 1ʳᵉ Dauphine', '🥉 2ᵉ Dauphine', '4. 3ᵉ Dauphine', '5. 4ᵉ Dauphine'];
+      const basePool = getActiveCandidates();
+      const isQuotaFull = selected.length >= target;
+      const pool = isTour3
+        ? [
+            ...selected.map(id => basePool.find(c => c.id === id)).filter(Boolean),
+            ...basePool.filter(c => !selected.includes(c.id))
+          ]
+        : basePool;
+
+      return `
+        <div class="space-y-4">
+          <div class="p-4 sm:p-5 rounded-3xl border ${dark ? 'bg-[#0D1326] border-white/10' : 'bg-white border-amber-900/15'} flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="font-serif text-lg sm:text-xl font-bold">${isTour3 ? `Mon Podium Final Ordonné (${escapeHtml(voter)})` : `Pronostic de ${escapeHtml(voter)} : Top ${target}`}</h2>
+              <p class="text-xs text-slate-400">${isTour3 ? 'Ordonnez vos 5 finalistes de Miss France à 4ᵉ Dauphine avec les flèches ↑ ↓' : (isQuotaFull ? `Quota atteint (${target}/${target}) : décochez une Miss si vous souhaitez changer votre sélection.` : `Sélectionnez exactement ${target} candidates que vous pensez voir qualifiées sur TF1.`)}</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-3.5 py-2 rounded-xl font-extrabold text-xs ${selected.length === target ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40' : 'bg-gala-gold/15 text-gala-gold border border-gala-gold/30'}">
+                ${selected.length} / ${target}
+              </span>
+              ${!isLocked ? `
+                <button type="button" onclick="autoSelectTopQualifiers()" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-bold">
+                  ${isTour3 ? 'Pré-remplir selon mes notes' : 'Auto selon mes notes'}
+                </button>
+                <button type="button" onclick="openRecapModal()" ${selected.length !== target ? 'disabled' : ''}
+                  class="px-4 py-2 rounded-xl text-xs font-extrabold transition-all ${selected.length === target ? 'gold-gradient-bg text-gala-bg shadow-lg' : 'bg-white/5 text-slate-500 cursor-not-allowed'}">
+                  ${isTour3 ? 'Valider mon Podium' : 'Valider mon pronostic'}
+                </button>
+              ` : `
+                <button type="button" onclick="unlockQualificationValidation()" class="px-4 py-2 rounded-xl bg-amber-500/20 border border-amber-500/40 text-amber-300 text-xs font-bold">
+                  Déverrouiller
+                </button>
+              `}
+            </div>
+          </div>
+
+          <div class="${isTour3 ? 'max-w-2xl mx-auto space-y-2.5' : 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5'}">
+            ${pool.map(c => {
+              const rankIdx = selected.indexOf(c.id);
+              const checked = rankIdx >= 0;
+              const isBlockedCard = !checked && (isQuotaFull || isLocked);
+              const mySc = getVoterRoundScore(rk, voter, c.id);
+              return `
+                <div onclick="${isBlockedCard ? '' : `toggleQualifier(${c.id})`}" role="button" tabindex="${isBlockedCard ? '-1' : '0'}"
+                  class="p-3.5 rounded-2xl border text-left flex items-center justify-between gap-3 transition-all ${checked ? 'border-gala-gold bg-gala-gold/15 cursor-pointer' : isBlockedCard ? (dark ? 'bg-[#0D1326]/40 border-white/5 opacity-45 cursor-not-allowed' : 'bg-slate-100 border-slate-200 opacity-50 cursor-not-allowed') : (dark ? 'bg-[#0D1326] border-white/10 hover:border-white/25 cursor-pointer' : 'bg-white border-amber-900/15 cursor-pointer')}">
+                  <div class="flex items-center gap-2.5 min-w-0 flex-1">
+                    ${renderCandidatePortrait(c, 'w-11 h-13', 'text-xs')}
+                    <div class="min-w-0 flex-1">
+                      ${isTour3 && checked ? `<div class="text-[10px] font-extrabold uppercase tracking-wider text-gala-gold mb-0.5">${podiumTitles[rankIdx] || `#${rankIdx + 1}`}</div>` : ''}
+                      <div class="font-serif font-bold text-sm leading-snug break-words ${checked ? 'text-gala-gold' : ''}">${escapeHtml(c.region)}</div>
+                      <div class="text-[11px] text-slate-400 truncate mt-0.5">${escapeHtml(c.name || '')} • Note : ${mySc !== null ? `${mySc}/10` : '—'}</div>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    ${isTour3 && checked && !isLocked ? `
+                      <button type="button" onclick="moveQualifierOrder(${c.id}, -1, event)" ${rankIdx === 0 ? 'disabled' : ''} title="Monter" class="w-8 h-8 rounded-xl bg-white/10 hover:bg-gala-gold hover:text-gala-bg disabled:opacity-25 flex items-center justify-center font-bold text-xs">↑</button>
+                      <button type="button" onclick="moveQualifierOrder(${c.id}, 1, event)" ${rankIdx === selected.length - 1 ? 'disabled' : ''} title="Descendre" class="w-8 h-8 rounded-xl bg-white/10 hover:bg-gala-gold hover:text-gala-bg disabled:opacity-25 flex items-center justify-center font-bold text-xs">↓</button>
+                    ` : ''}
+                    <div class="w-6 h-6 rounded-full flex items-center justify-center shrink-0 ${checked ? 'gold-gradient-bg text-gala-bg font-black' : isBlockedCard ? 'border border-white/10 text-slate-600' : 'border border-white/25'}">
+                      ${checked ? (isTour3 ? rankIdx + 1 : '✓') : ''}
+                    </div>
+                  </div>
+                </div>`;
+            }).join('')}
+          </div>
+        </div>`;
+    }
+
+    // --- VUE 4 : CLASSEMENT ---
+    function renderRankingView() {
+      const dark = state.darkMode;
+      const getScore = (id) => rankingFilterRound === 'all' ? getCandidateCumulativeScore(id) : getCandidateRoundAverage(rankingFilterRound, id);
+      const ranked = [...state.candidates].sort((a, b) => getScore(b.id) - getScore(a.id));
+
+      return `
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="font-serif text-xl font-bold">Classement Général du Jury</h2>
+            <div class="flex items-center gap-1.5 bg-[#0D1326] p-1 rounded-full border border-white/10 text-xs">
+              ${[
+                { id: 'all', label: 'Cumulé' },
+                { id: 'tour1', label: 'Tour 1' },
+                { id: 'tour2', label: 'Tour 2' },
+                { id: 'tour3', label: 'Tour 3' }
+              ].map(f => `
+                <button type="button" onclick="rankingFilterRound='${f.id}'; render();"
+                  class="px-3 py-1 rounded-full font-bold transition-all ${rankingFilterRound === f.id ? 'gold-gradient-bg text-gala-bg' : 'text-slate-400 hover:text-white'}">
+                  ${f.label}
+                </button>`).join('')}
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            ${ranked.map((c, idx) => {
+              const sc = getScore(c.id);
+              const isTop3 = idx < 3 && sc > 0;
+              return `
+                <div class="p-3.5 rounded-2xl border flex items-center justify-between gap-3 ${isTop3 ? 'border-gala-gold/40 bg-gala-gold/10' : (dark ? 'bg-[#0D1326] border-white/10' : 'bg-white border-amber-900/15')}">
+                  <div class="flex items-center gap-3 min-w-0 flex-1">
+                    <span class="w-7 h-7 rounded-full flex items-center justify-center font-extrabold text-xs shrink-0 ${idx === 0 ? 'gold-gradient-bg text-gala-bg' : 'bg-white/10 text-slate-300'}">${idx + 1}</span>
+                    ${renderCandidatePortrait(c, 'w-11 h-13', 'text-xs', true)}
+                    <div class="min-w-0 flex-1">
+                      <div class="font-serif font-bold text-sm leading-snug break-words">${escapeHtml(c.region)}</div>
+                      <div class="text-[11px] text-slate-400 truncate mt-0.5">${escapeHtml(c.name || '')}</div>
+                    </div>
+                  </div>
+                  <div class="text-right shrink-0">
+                    <div class="text-base font-extrabold text-gala-gold">${sc.toFixed(1)} <span class="text-[10px] text-slate-400">pts</span></div>
+                  </div>
+                </div>`;
+            }).join('')}
+          </div>
+        </div>`;
+    }
+
+    // --- VUE 5 : PODIUM & BILAN SOIRÉE ---
+    function renderPodiumView() {
+      const dark = state.darkMode;
+      const ranked = [...state.candidates].sort((a, b) => getCandidateCumulativeScore(b.id) - getCandidateCumulativeScore(a.id));
+      const slots = [
+        { key: 'missFrance', title: 'Miss France', fallback: ranked[0] },
+        { key: 'dauphine1', title: '1ère Dauphine', fallback: ranked[1] },
+        { key: 'dauphine2', title: '2ème Dauphine', fallback: ranked[2] },
+        { key: 'dauphine3', title: '3ème Dauphine', fallback: ranked[3] },
+        { key: 'dauphine4', title: '4ème Dauphine', fallback: ranked[4] }
+      ];
+
+      return `
+        <div class="max-w-2xl mx-auto space-y-5">
+          <div class="text-center space-y-2">
+            <div class="w-14 h-14 mx-auto rounded-2xl gold-gradient-bg flex items-center justify-center text-gala-bg shadow-xl shadow-amber-500/20">
+              <i data-lucide="crown" class="w-7 h-7"></i>
+            </div>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold">${escapeHtml(state.editionTitle || 'Miss France 2027')}</h2>
+            <p class="text-xs text-slate-400">Le Podium Sacré & Récapitulatif de la Soirée</p>
+          </div>
+
+          <div class="space-y-2.5">
+            ${slots.map((s, idx) => {
+              const cand = getCandidateById(state.podium[s.key]) || s.fallback;
+              const isWinner = idx === 0;
+              return `
+                <div class="p-4 rounded-3xl border flex items-center justify-between gap-3 ${isWinner ? 'border-gala-gold bg-gala-gold/15 shadow-lg shadow-amber-500/10' : (dark ? 'bg-[#0D1326] border-white/10' : 'bg-white border-amber-900/15')}">
+                  <div class="flex items-center gap-3.5 min-w-0 flex-1">
+                    ${cand ? renderCandidatePortrait(cand, isWinner ? 'w-16 h-20' : 'w-12 h-15', isWinner ? 'text-lg' : 'text-sm', true) : ''}
+                    <div class="min-w-0 flex-1">
+                      <div class="text-[10px] font-extrabold uppercase tracking-[0.2em] ${isWinner ? 'text-gala-gold' : 'text-slate-400'}">${s.title}</div>
+                      <div class="font-serif ${isWinner ? 'text-xl sm:text-2xl' : 'text-base sm:text-lg'} font-bold leading-snug break-words mt-0.5">${cand ? escapeHtml(cand.region) : 'À définir'}</div>
+                      ${cand && cand.name ? `<div class="text-xs text-slate-300 truncate mt-0.5">${escapeHtml(cand.name)}</div>` : ''}
+                    </div>
+                  </div>
+                  ${cand ? `<span class="font-extrabold text-xs sm:text-sm text-gala-gold shrink-0">${getCandidateCumulativeScore(cand.id).toFixed(1)} pts</span>` : ''}
+                </div>`;
+            }).join('')}
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-2">
+            <button type="button" onclick="openOfficialTvResultsModal()" class="py-3.5 px-4 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 font-bold text-xs flex items-center justify-center gap-2">
+              <i data-lucide="tv" class="w-4 h-4 text-gala-gold"></i> Modifier Podium TV
+            </button>
+            <button type="button" onclick="openJuryAwardsModal('tour3')" class="py-3.5 px-4 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 font-bold text-xs flex items-center justify-center gap-2">
+              <i data-lucide="medal" class="w-4 h-4 text-gala-gold"></i> Grand Bilan & Champion
+            </button>
+            <button type="button" onclick="sharePalmaresPDF()" class="py-3.5 px-4 rounded-2xl gold-gradient-bg text-gala-bg font-extrabold text-xs flex items-center justify-center gap-2 shadow-lg">
+              <i data-lucide="share-2" class="w-4 h-4"></i> Partager Bilan PDF
+            </button>
+          </div>
+        </div>`;
+    }
+
+    // --- INITIALISATION ---
+    window.addEventListener('DOMContentLoaded', () => {
+      applyTheme();
+      updateSoundUI();
+      renderWelcomeProfiles();
+      render();
+
+      const params = new URLSearchParams(window.location.search);
+      const urlRoom = params.get('room');
+      const urlBucket = params.get('b');
+      const savedRoom = localStorage.getItem(ROOM_STORAGE_KEY);
+      if (urlRoom) {
+        joinRoom(urlRoom, urlBucket);
+      } else if (savedRoom) {
+        const reg = getSavedRoomRegistry();
+        attachRoomListener(savedRoom, false, reg[savedRoom.toUpperCase()] || null);
+      }
+    });
+  </script>
+</body>
+</html>

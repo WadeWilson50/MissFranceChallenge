@@ -1,0 +1,8 @@
+{
+  "name": "Miss France",
+  "description": "Soirée de Gala Miss France : notes du jury familial, pronostics Top 12 et Top 5, podium final, réactions en direct et salon synchronisé.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
